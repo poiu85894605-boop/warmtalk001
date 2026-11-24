@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>마음을 잇는 1:1 공감 대화 연습</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,500..700;1,7..72,500&family=Noto+Sans+KR:wght@400;500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --surface-card-white: #fffdf9;
+
+      /* Ink (High-contrast accessible charcoal) */
+      --on-surface: #1e241f;
+      --on-surface-variant: #414942;
+
+      /* Lines */
+      --outline: #6c736b;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --primary-hover: #295238;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #184228;
+      --secondary: #535b53;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #5c3308;
+      --error: #b83230;
+      --error-container: #fae2e1;
+      --on-error-container: #7a1c1a;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts (Noto Sans KR listed first for crisp Korean legibility) */
+      --font-headline: 'Noto Sans KR', 'Literata', sans-serif;
+      --font-body: 'Noto Sans KR', 'Nunito Sans', sans-serif;
+      --font-label: 'Noto Sans KR', 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.75rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.1);
+      --border-soft: 1px solid rgb(203 197 184 / 0.75);
+      --border-strong: 2px solid var(--primary);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.22);
+
+      /* Shared tokens */
+      --positive: #2d6a43;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Type scale (Focused Tool — generous & legible for special ed learners) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+      --label-size: 0.875rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & UDL Audio Control Bar */
+    .app-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .header-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kicker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .header-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Canopy-style 10-Scenario Progress Strip */
+    .progress-strip {
+      background: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .stamp-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .step-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .step-cell {
+      min-width: 40px;
+      height: 40px;
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .step-cell:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .step-cell.is-completed {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-cell.is-current {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .step-cell.is-completed.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-tts {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn-tts:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-tts.is-speaking {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    .btn-ghost-danger {
+      background: var(--surface-card-white);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost-danger:hover:not(:disabled) {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Left Panel: 10 Scenario Cards */
+    .scenario-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card-white);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .filter-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .scenario-list {
+      display: grid;
+      gap: var(--space-sm);
+      max-height: 680px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+
+    .scenario-card {
+      text-align: left;
+      width: 100%;
+      background: var(--surface-card-white);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .scenario-card:hover {
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-1px);
+      background: var(--background);
+    }
+    .scenario-card.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .scenario-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .scenario-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    .scenario-emoji {
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .scenario-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    .emotion-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+    }
+    .scenario-card.is-selected .emotion-badge {
+      background: var(--surface-card-white);
+      color: var(--on-primary-container);
+    }
+
+    .done-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+    }
+
+    /* Right Panel: 1:1 Conversation Studio */
+    .chat-studio {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Scenario Context Card */
+    .context-card {
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .context-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .friend-profile {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .friend-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      flex-shrink: 0;
+    }
+
+    .friend-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .friend-name {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+
+    .context-desc {
+      margin: 0;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .context-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .hint-box {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-weight: 600;
+      display: none;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .hint-box.is-visible {
+      display: flex;
+    }
+
+    /* Chat History */
+    .chat-feed {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 290px;
+      max-height: 400px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 86%;
+      animation: msgFade var(--dur-short) var(--ease-out);
+    }
+
+    .msg-row.is-friend {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .msg-row.is-student {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.is-coach {
+      align-self: center;
+      align-items: center;
+      max-width: 94%;
+      width: 100%;
+    }
+
+    .msg-sender {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: 0 var(--space-xs);
+    }
+
+    .msg-bubble-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .msg-row.is-student .msg-bubble-wrap {
+      flex-direction: row-reverse;
+    }
+
+    .msg-bubble {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      font-weight: 500;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .msg-row.is-friend .msg-bubble {
+      background: var(--surface-card-white);
+      border: 2px solid var(--outline-variant);
+      color: var(--on-surface);
+      border-bottom-left-radius: var(--space-xs);
+    }
+
+    .msg-row.is-student .msg-bubble {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom-right-radius: var(--space-xs);
+    }
+
+    .msg-tts-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: var(--label-size);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .msg-tts-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .msg-tts-btn.is-speaking {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Coach Feedback Card inside Chat */
+    .coach-card {
+      width: 100%;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+    }
+    .coach-card.is-nudge {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    .coach-text-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex: 1 1 240px;
+    }
+
+    .skill-pill {
+      background: var(--surface-card-white);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Mission Complete Banner */
+    .mission-banner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .mission-banner.is-visible {
+      display: flex;
+    }
+
+    /* UDL Input Dock */
+    .udl-dock {
+      background: var(--surface-card-white);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .udl-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .udl-tab-btn {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .udl-tab-btn:hover {
+      background: var(--surface-container);
+    }
+    .udl-tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .udl-panel {
+      display: none;
+      gap: var(--space-md);
+    }
+    .udl-panel.is-active {
+      display: grid;
+    }
+
+    /* Mode 1: Stickers */
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .sticker-btn {
+      min-height: 64px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .sticker-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .sticker-emoji {
+      font-size: 1.75rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .quick-emoji-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .quick-emoji-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .emoji-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .emoji-chip:hover {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Mode 2: Voice Input (STT) */
+    .voice-box {
+      display: grid;
+      gap: var(--space-md);
+      justify-items: start;
+    }
+
+    .voice-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+    }
+
+    .btn-mic {
+      min-height: 58px;
+      padding: var(--space-md) var(--space-xl);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn-mic.is-listening {
+      background: var(--error);
+      border-color: var(--error);
+    }
+
+    .voice-status {
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mode 3: Text Typing + Shared Editable Form */
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+
+    .input-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .text-compose-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+
+    .chat-textarea {
+      flex: 1 1 280px;
+      min-height: 58px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .starter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .starter-chip {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .starter-chip:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .inline-feedback {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--error);
+      min-height: 1.4em;
+    }
+
+    .source-footer {
+      text-align: left;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    @keyframes msgFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .scenario-list {
+        max-height: 280px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .udl-tabs {
+        grid-template-columns: 1fr;
+      }
+      .msg-row {
+        max-width: 96%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Header & UDL Controls -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-title-group">
+          <span class="kicker-tag">
+            <i data-lucide="heart-handshake" width="16" height="16" aria-hidden="true"></i>
+            중학교 공감 의사소통 연습
+          </span>
+          <h1>마음을 잇는 1:1 공감 대화 연습</h1>
+          <p class="header-lede">친구의 이야기를 듣고, 스티커·목소리·글자 중 편한 방법으로 따뜻한 공감을 건네 보아요.</p>
+        </div>
+        <div class="header-controls" role="group" aria-label="음성 읽기 설정">
+          <button type="button" id="btn-auto-tts" class="btn btn-tts" onclick="toggleAutoTts()" aria-pressed="true">
+            <i data-lucide="volume-2" width="18" height="18" aria-hidden="true"></i>
+            <span id="auto-tts-label">자동 읽기: 켜짐</span>
+          </button>
+          <button type="button" id="btn-tts-speed" class="btn btn-secondary" onclick="toggleTtsSpeed()">
+            <i data-lucide="gauge" width="18" height="18" aria-hidden="true"></i>
+            <span id="tts-speed-label">속도: 천천히 (0.85)</span>
+          </button>
+          <button type="button" id="btn-reset-all" class="btn btn-ghost-danger" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+            <span>도장 초기화</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 10-Scenario Progress Strip -->
+      <div class="progress-strip" aria-label="나의 공감 별 도장판">
+        <div class="progress-summary">
+          <span>나의 공감 별 도장판</span>
+          <span class="stamp-count-pill" id="stamp-counter">⭐ 0 / 10 완료</span>
+        </div>
+        <div class="step-cells" id="step-cells" role="navigation" aria-label="10가지 상황 바로가기"></div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left: 10 Realistic Middle School Scenario Cards -->
+      <section class="scenario-panel" aria-labelledby="scenario-list-heading">
+        <div class="panel-header">
+          <h2 class="panel-title" id="scenario-list-heading">연습할 상황 고르기 (10)</h2>
+        </div>
+        <div class="filter-row" role="group" aria-label="상황 필터">
+          <button type="button" class="filter-chip is-active" data-filter="all" onclick="setScenarioFilter('all')">전체</button>
+          <button type="button" class="filter-chip" data-filter="todo" onclick="setScenarioFilter('todo')">연습 전</button>
+          <button type="button" class="filter-chip" data-filter="done" onclick="setScenarioFilter('done')">완료 ⭐</button>
+        </div>
+        <div class="scenario-list" id="scenario-list"></div>
+      </section>
+
+      <!-- Right: 1:1 Conversation Studio -->
+      <section class="chat-studio" aria-labelledby="active-friend-name">
+        <!-- Active Scenario Context -->
+        <div class="context-card">
+          <div class="context-top">
+            <div class="friend-profile">
+              <div class="friend-avatar" id="active-avatar" aria-hidden="true">😟</div>
+              <div>
+                <div class="friend-name-row">
+                  <h2 class="friend-name" id="active-friend-name">지훈이</h2>
+                  <span class="emotion-badge" id="active-emotion-badge">느끼는 감정: 억울함</span>
+                </div>
+                <p class="context-desc" id="active-context-desc"></p>
+              </div>
+            </div>
+            <div class="context-actions">
+              <button type="button" class="btn btn-tts" id="btn-read-situation" onclick="readCurrentScenario()">
+                <i data-lucide="volume-2" width="18" height="18" aria-hidden="true"></i>
+                <span>상황 듣기</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-toggle-hint" onclick="toggleHint()" aria-expanded="false">
+                <i data-lucide="lightbulb" width="18" height="18" aria-hidden="true"></i>
+                <span>공감 힌트</span>
+              </button>
+            </div>
+          </div>
+          <div class="hint-box" id="hint-box" role="note">
+            <i data-lucide="sparkles" width="20" height="20" aria-hidden="true"></i>
+            <span id="hint-text"></span>
+          </div>
+        </div>
+
+        <!-- 1:1 Chat Transcript -->
+        <div class="chat-feed" id="chat-feed" aria-live="polite" aria-label="1대1 대화 내용"></div>
+
+        <!-- Mission Celebration Banner -->
+        <div class="mission-banner" id="mission-banner" role="status">
+          <div>
+            <strong>🌟 도장 쾅! 멋진 공감 대화를 완성했어요!</strong>
+            <div id="mission-subtext">친구의 마음을 따뜻하게 알아주었네요.</div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="goToNextScenario()">
+            <span>다음 상황 해보기</span>
+            <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- UDL 3-Way Input Dock -->
+        <div class="udl-dock" aria-label="대화 입력 방법 고르기">
+          <div class="udl-tabs" role="tablist" aria-label="UDL 입력 방식">
+            <button type="button" role="tab" class="udl-tab-btn is-active" id="tab-stickers" aria-selected="true" onclick="switchInputMode('stickers')">
+              <i data-lucide="smile-plus" width="20" height="20" aria-hidden="true"></i>
+              <span>😊 스티커로 답하기</span>
+            </button>
+            <button type="button" role="tab" class="udl-tab-btn" id="tab-voice" aria-selected="false" onclick="switchInputMode('voice')">
+              <i data-lucide="mic" width="20" height="20" aria-hidden="true"></i>
+              <span>🎤 목소리로 말하기</span>
+            </button>
+            <button type="button" role="tab" class="udl-tab-btn" id="tab-text" aria-selected="false" onclick="switchInputMode('text')">
+              <i data-lucide="keyboard" width="20" height="20" aria-hidden="true"></i>
+              <span>⌨️ 글자로 쓰기</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Emotion & Empathy Stickers -->
+          <div class="udl-panel is-active" id="panel-stickers" role="tabpanel" aria-labelledby="tab-stickers">
+            <div class="sticker-grid" id="sticker-grid"></div>
+            <div class="quick-emoji-bar">
+              <span class="quick-emoji-label">감정 이모지 스티커:</span>
+              <button type="button" class="emoji-chip" onclick="sendStudentMessage(`많이 속상했겠다 😢`)">😢 속상했겠다</button>
+              <button type="button" class="emoji-chip" onclick="sendStudentMessage(`정말 잘했어! 축하해 🎉`)">🎉 정말 잘했어</button>
+              <button type="button" class="emoji-chip" onclick="sendStudentMessage(`괜찮아, 내가 도와줄게 🤝`)">🤝 도와줄게</button>
+              <button type="button" class="emoji-chip" onclick="sendStudentMessage(`힘내! 넌 할 수 있어 💪`)">💪 힘내!</button>
+            </div>
+          </div>
+
+          <!-- Panel 2: Voice Input (STT) -->
+          <div class="udl-panel" id="panel-voice" role="tabpanel" aria-labelledby="tab-voice">
+            <div class="voice-box">
+              <div class="voice-controls">
+                <button type="button" class="btn-mic" id="btn-mic-toggle" onclick="toggleVoiceRecognition()">
+                  <i data-lucide="mic" width="22" height="22" aria-hidden="true"></i>
+                  <span id="mic-btn-label">마이크 누르고 말하기</span>
+                </button>
+                <span class="voice-status" id="voice-status">버튼을 누른 뒤 친구에게 해 줄 말을 또박또박 말해 보세요.</span>
+              </div>
+              <div class="input-group">
+                <label class="input-label" for="voice-transcript">내가 말한 내용 확인하기 (고쳐 쓸 수 있어요)</label>
+                <div class="text-compose-row">
+                  <textarea id="voice-transcript" class="chat-textarea" rows="2" placeholder="여기에 목소리로 말한 글자가 나타납니다."></textarea>
+                  <button type="button" class="btn btn-primary" onclick="submitVoiceMessage()">
+                    <i data-lucide="send" width="18" height="18" aria-hidden="true"></i>
+                    <span>보내기</span>
+                  </button>
+                </div>
+              </div>
+              <div class="inline-feedback" id="voice-error" role="alert"></div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Text Input -->
+          <div class="udl-panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+            <div class="starter-chips" aria-label="문장 시작 도우미">
+              <button type="button" class="starter-chip" onclick="insertStarter(`많이 속상했겠다. `)">+ 많이 속상했겠다.</button>
+              <button type="button" class="starter-chip" onclick="insertStarter(`괜찮아, 내가 도와줄게. `)">+ 괜찮아, 내가 도와줄게.</button>
+              <button type="button" class="starter-chip" onclick="insertStarter(`네 기분 정말 이해해. `)">+ 네 기분 정말 이해해.</button>
+              <button type="button" class="starter-chip" onclick="insertStarter(`우리 같이 해 보자! `)">+ 우리 같이 해 보자!</button>
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="text-input-box">친구에게 보낼 따뜻한 말을 써 보세요</label>
+              <div class="text-compose-row">
+                <textarea id="text-input-box" class="chat-textarea" rows="2" placeholder="예: 많이 놀랐겠다. 괜찮아, 내가 같이 가 줄게!"></textarea>
+                <button type="button" class="btn btn-primary" onclick="submitTextMessage()">
+                  <i data-lucide="send" width="18" height="18" aria-hidden="true"></i>
+                  <span>보내기</span>
+                </button>
+              </div>
+            </div>
+            <div class="inline-feedback" id="text-error" role="alert"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      참고 자료: 미래엔 중등 듣기·말하기 활동지(감정과 공감 1단원) 및 2026 중학교 특수교육 AI·디지털 활용 수업 지도안 기반 재구성
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SCENARIOS = [
+      {
+        id: 1,
+        title: `1. 물건 오해로 속상할 때`,
+        friend: `지훈이`,
+        avatar: `😟`,
+        emotion: `억울함 · 속상함`,
+        context: `체육 시간 뒤에 친구가 지훈이에게 자기 필통을 가져갔다고 오해해서 속상한 상황이에요.`,
+        opening: `안녕… 아까 지민이가 자기 필통을 내가 가져갔다고 오해해서 너무 억울하고 속상해.`,
+        hint: `지훈이는 억울하고 속상한 마음이에요. 먼저 "억울했겠다" 하고 마음을 알아주고, 믿어 주는 말을 건네 보세요.`,
+        stickers: [
+          { emoji: `😢`, text: `네가 안 그랬는데 오해받아서 정말 억울했겠다.` },
+          { emoji: `🤝`, text: `나는 네가 그러지 않았다는 거 믿어! 힘내.` },
+          { emoji: `💬`, text: `같이 지민이한테 가서 차분하게 이야기해 보자.` }
+        ],
+        followUp: `고마워! 네가 내 마음을 알아주고 믿어 주니까 억울한 마음이 풀렸어. 같이 가서 잘 말해 볼게!`,
+        closingReply: `네 덕분에 정말 큰 용기가 났어! 오늘 이야기 들어줘서 고마워 😊`
+      },
+      {
+        id: 2,
+        title: `2. 발표·시험 전 긴장될 때`,
+        friend: `수희`,
+        avatar: `😰`,
+        emotion: `긴장 · 불안`,
+        context: `국어 시간 발표를 앞두고 친구들 앞에서 실수할까 봐 심장이 두근거리는 상황이에요.`,
+        opening: `다음 시간이 국어 발표 차례인데… 친구들 앞에서 실수할까 봐 심장이 너무 두근거리고 떨려.`,
+        hint: `수희는 지금 많이 긴장하고 있어요. "괜찮다"고 따뜻하게 격려하고, 깊게 숨을 쉬어 보자고 말해 보세요.`,
+        stickers: [
+          { emoji: `💓`, text: `발표 앞두면 누구나 많이 떨리지. 나도 그래.` },
+          { emoji: `🌬️`, text: `괜찮아! 천천히 크게 숨을 한 번 쉬어 보자.` },
+          { emoji: `💪`, text: `넌 열심히 준비했으니까 분명 잘할 수 있어!` }
+        ],
+        followUp: `휴, 네 말대로 숨을 크게 쉬어 보니까 마음이 조금 진정된다. 응원해 줘서 정말 고마워!`,
+        closingReply: `네가 응원해 줘서 자신감이 생겼어! 멋지게 발표하고 올게 😊`
+      },
+      {
+        id: 3,
+        title: `3. 아끼던 물건이 망가졌을 때`,
+        friend: `민준이`,
+        avatar: `😭`,
+        emotion: `슬픔 · 아쉬움`,
+        context: `가방에 달고 다니던 제일 좋아하는 강아지 열쇠고리가 떨어져 부러진 상황이에요.`,
+        opening: `내가 제일 아끼던 강아지 열쇠고리가 바닥에 떨어져서 부러져 버렸어… 너무 아깝고 슬퍼.`,
+        hint: `아끼던 물건이 망가져서 민준이가 슬퍼해요. 함께 아쉬워해 주고 고칠 방법을 생각해 보자고 말해 주세요.`,
+        stickers: [
+          { emoji: `😢`, text: `제일 아끼던 건데 망가져서 정말 속상하겠다.` },
+          { emoji: `🐶`, text: `그 열쇠고리 진짜 예뻤는데 나도 너무 아쉽다.` },
+          { emoji: `🔧`, text: `집에 가서 풀이나 접착제로 고칠 수 있는지 같이 보자!` }
+        ],
+        followUp: `맞아, 정말 아끼던 거라서 눈물이 났어… 고칠 방법을 같이 생각해 줘서 고마워!`,
+        closingReply: `네가 같이 속상해해 주니까 마음이 조금 나아졌어. 고마워! 💛`
+      },
+      {
+        id: 4,
+        title: `4. 몸이 아파 힘들어하는 친구`,
+        friend: `정아`,
+        avatar: `🤒`,
+        emotion: `아픔 · 힘듦`,
+        context: `수업 시간에 정아가 배가 너무 아파서 얼굴을 찡그리고 책상에 엎드려 있는 상황이에요.`,
+        opening: `미안한데… 오늘 배가 너무 아파서 수업 듣기가 힘드네. 몸에 힘도 하나도 없어.`,
+        hint: `정아가 몸이 아파서 힘들어해요. 어디가 아픈지 걱정해 주고, 어떤 도움이 필요한지 물어보며 보건실에 같이 가자고 해 보세요.`,
+        stickers: [
+          { emoji: `😣`, text: `배가 많이 아프구나… 지금 괜찮아?` },
+          { emoji: `💧`, text: `어떤 도움이 필요해? 내가 따뜻한 물 떠다 줄까?` },
+          { emoji: `🏥`, text: `선생님께 말씀드리고 나랑 같이 보건실에 가자!` }
+        ],
+        followUp: `물어봐 줘서 정말 고마워. 네가 옆에서 챙겨 주니까 마음이 놓여. 그럼 같이 보건실에 가 줄래?`,
+        closingReply: `덕분에 빨리 쉬러 갈 수 있게 됐어. 배려해 줘서 진짜 고마워 😊`
+      },
+      {
+        id: 5,
+        title: `5. 모둠 활동 중 실수했을 때`,
+        friend: `하늘이`,
+        avatar: `😳`,
+        emotion: `미안함 · 당황`,
+        context: `모둠 포스터를 꾸미다가 하늘이가 실수로 물감을 엎질러 친구들에게 미안해하는 상황이에요.`,
+        opening: `어떡하지… 모둠 포스터에 내가 실수로 물감을 쏟아서 종이가 번져 버렸어. 나 때문에 망친 것 같아 미안해.`,
+        hint: `하늘이는 실수해서 미안하고 당황했어요. 누구든 실수할 수 있다고 안심시켜 주고 함께 수습할 방법을 찾아보세요.`,
+        stickers: [
+          { emoji: `🤗`, text: `많이 놀랐지? 일부러 그런 게 아니니까 괜찮아!` },
+          { emoji: `😊`, text: `누구나 실수할 수 있어. 미안해하지 마!` },
+          { emoji: `🎨`, text: `번진 부분 위에 예쁜 그림을 덧그려서 같이 꾸며 보자!` }
+        ],
+        followUp: `정말 괜찮을까? 네가 화내지 않고 같이 꾸며 보자고 해 줘서 마음이 놓였어!`,
+        closingReply: `우리 모둠 포스터가 오히려 더 멋져진 것 같아! 고마워 🌟`
+      },
+      {
+        id: 6,
+        title: `6. 새로 갖고 싶은 물건이 생겼을 때`,
+        friend: `도윤이`,
+        avatar: `🥺`,
+        emotion: `부러움 · 아쉬움`,
+        context: `친구들이 다 쓰는 새 무선 이어폰이 너무 갖고 싶지만 용돈이 모자라 아쉬운 상황이에요.`,
+        opening: `요즘 친구들이 다 새 무선 이어폰을 쓰는데 나도 너무 갖고 싶어… 그런데 용돈이 모자라서 아쉬워.`,
+        hint: `도윤이는 갖고 싶은 게 있어 부럽고 아쉬워요. 먼저 도윤이의 마음을 이해해 주고, 용돈을 차곡차곡 모으자고 응원해 보세요.`,
+        stickers: [
+          { emoji: `😔`, text: `갖고 싶은 게 있는데 못 사면 정말 아쉽지.` },
+          { emoji: `🎧`, text: `나도 친구들 거 보면 부럽고 갖고 싶을 때가 많아.` },
+          { emoji: `✨`, text: `조금씩 용돈을 모으면 꼭 살 수 있을 거야! 응원해!` }
+        ],
+        followUp: `내 마음을 알아줘서 고마워! 오늘부터 용돈을 조금씩 아껴서 꼭 모아 볼게.`,
+        closingReply: `네가 응원해 주니까 기다리는 것도 즐거울 것 같아! 고마워 😄`
+      },
+      {
+        id: 7,
+        title: `7. 현장 체험학습 의견 모으기`,
+        friend: `성훈이`,
+        avatar: `🤩`,
+        emotion: `기대감 · 설렘`,
+        context: `학급 회의에서 성훈이가 현장 체험학습 장소로 뮤지컬 공연 관람을 제안하는 상황이에요.`,
+        opening: `이번 현장 체험학습으로 우리 반 친구들과 다 같이 신나는 뮤지컬 공연을 보러 가면 좋겠어! 넌 어떻게 생각해?`,
+        hint: `성훈이가 좋은 의견을 냈어요! 친구를 바라보며 "좋은 생각이다"라고 공감하고 내 생각도 덧붙여 보세요.`,
+        stickers: [
+          { emoji: `👏`, text: `우와, 뮤지컬 보러 가는 거 정말 좋은 생각이야!` },
+          { emoji: `🎭`, text: `나도 친구들과 공연 보고 이야기 나누면 재미있을 것 같아.` },
+          { emoji: `👍`, text: `모두가 함께 즐길 수 있는 멋진 의견이야! 찬성해!` }
+        ],
+        followUp: `네가 내 의견에 공감해 주니까 기분이 정말 좋아! 다른 친구들에게도 같이 설명해 보자.`,
+        closingReply: `다 같이 뮤지컬 보러 갈 생각에 벌써 설렌다! 고마워 🎶`
+      },
+      {
+        id: 8,
+        title: `8. 크롬북이 고장 났을 때`,
+        friend: `서연이`,
+        avatar: `😱`,
+        emotion: `당황 · 걱정`,
+        context: `수업이 시작되었는데 서연이의 크롬북 화면이 갑자기 안 켜져서 당황한 상황이에요.`,
+        opening: `큰일 났어! 수업 시작했는데 내 크롬북 화면이 갑자기 까맣게 변하고 안 켜져. 너무 당황스러워!`,
+        hint: `서연이가 기기 고장으로 당황했어요. 놀랐을 마음을 달래 주고, 전원 확인이나 선생님께 도움을 청하자고 안내해 주세요.`,
+        stickers: [
+          { emoji: `😮`, text: `수업 중에 갑자기 안 켜져서 많이 놀랐겠다!` },
+          { emoji: `🔌`, text: `괜찮아, 잠깐 충전선이 꽂혀 있는지 같이 확인해 보자.` },
+          { emoji: `🙋`, text: `선생님께 말씀드리고 여분 크롬북이 있는지 여쭤보자!` }
+        ],
+        followUp: `혼자였으면 엄청 당황했을 텐데 네가 차분하게 도와줘서 정말 다행이야!`,
+        closingReply: `선생님 도움으로 금방 해결됐어! 침착하게 도와줘서 고마워 💻`
+      },
+      {
+        id: 9,
+        title: `9. 노력 끝에 좋은 결과를 얻었을 때`,
+        friend: `태민이`,
+        avatar: `😄`,
+        emotion: `기쁨 · 뿌듯함`,
+        context: `매일 연습하던 마트 계산 문제를 오늘 하나도 안 틀리고 다 맞아서 기쁜 상황이에요.`,
+        opening: `있잖아! 나 매일 연습하던 수학 마트 계산 문제를 오늘 다 맞았어! 기분이 날아갈 것 같아!`,
+        hint: `태민이가 노력 끝에 성공해서 무척 기뻐해요! 함께 기뻐해 주고 열심히 노력한 점을 크게 칭찬해 주세요.`,
+        stickers: [
+          { emoji: `🎉`, text: `와, 정말 대단하다! 진심으로 축하해!` },
+          { emoji: `🌟`, text: `매일 포기하지 않고 열심히 연습하더니 너무 멋져!` },
+          { emoji: `😄`, text: `네가 기뻐하는 모습을 보니까 나까지 기분이 좋아지네!` }
+        ],
+        followUp: `그렇게 크게 축하해 주니까 더 뿌듯하다! 다음에는 더 재미있는 문제도 같이 풀어 보자.`,
+        closingReply: `함께 기뻐해 주는 네가 최고야! 고마워 🥳`
+      },
+      {
+        id: 10,
+        title: `10. 내 이야기를 듣지 않는 친구`,
+        friend: `성민이`,
+        avatar: `😞`,
+        emotion: `서운함 · 실망`,
+        context: `주말에 같이 놀자고 물어봤는데 친구가 쳐다보지도 않고 건성으로 대답해 서운한 상황이에요.`,
+        opening: `아까 태현이한테 주말에 만나자고 말했는데, 나를 보지도 않고 '응' 하고 딴청만 피워서 너무 서운해.`,
+        hint: `성민이는 친구가 눈도 안 맞추고 건성으로 대답해 서운했어요. 성민이의 서운한 마음을 공감하고 눈을 맞추며 잘 들어주세요.`,
+        stickers: [
+          { emoji: `😔`, text: `말하는데 눈도 안 마주치고 딴청 피우면 진짜 서운하지.` },
+          { emoji: `👀`, text: `나는 네 이야기를 눈 맞추고 끝까지 잘 들어줄게!` },
+          { emoji: `💬`, text: `태현이가 바빴을 수도 있으니 나중에 다시 차분히 물어보자.` }
+        ],
+        followUp: `맞아, 네가 내 눈을 보며 공감해 주니까 서운한 마음이 눈 녹듯 사라졌어!`,
+        closingReply: `역시 마음을 알아주는 친구가 있어서 든든해. 고마워! 😊`
+      }
+    ];
+
+    /* App State */
+    let appState = {
+      activeScenarioId: 1,
+      completedIds: [],
+      chats: {},
+      autoTts: true,
+      ttsRate: 0.85,
+      filter: `all`,
+      inputMode: `stickers`
+    };
+
+    let selectedVoice = null;
+    let currentUtteranceBtn = null;
+    let recognition = null;
+    let isListening = false;
+
+    /* -------------------- TTS Engine (Web Speech API) -------------------- */
+    function pickBestKoreanVoice() {
+      if (!(`speechSynthesis` in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const koVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(`ko`));
+      if (koVoices.length === 0) return null;
+
+      let best = koVoices[0];
+      let bestScore = -1;
+      for (let i = 0; i < koVoices.length; i++) {
+        const v = koVoices[i];
+        const name = (v.name || ``).toLowerCase();
+        const lang = (v.lang || ``).toLowerCase();
+        let score = 0;
+        if (/natural|neural|online/.test(name)) score += 50;
+        if (/google/.test(name)) score += 45;
+        if (/yuna|sora|sunhi|heami|injoon/.test(name)) score += 35;
+        if (v.localService === false) score += 20;
+        if (lang === `ko-kr` || lang === `ko_kr`) score += 10;
+        if (score > bestScore) {
+          bestScore = score;
+          best = v;
+        }
+      }
+      return best;
+    }
+
+    function initVoices() {
+      selectedVoice = pickBestKoreanVoice();
+      if (`speechSynthesis` in window && typeof window.speechSynthesis.onvoiceschanged !== `undefined`) {
+        window.speechSynthesis.onvoiceschanged = function() {
+          selectedVoice = pickBestKoreanVoice();
+        };
+      }
+    }
+
+    function cleanSpeechText(raw) {
+      if (!raw) return ``;
+      return raw
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]/gu, ` `)
+        .replace(/…/g, `, `)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    function stopSpeaking() {
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (currentUtteranceBtn) {
+        currentUtteranceBtn.classList.remove(`is-speaking`);
+        currentUtteranceBtn = null;
+      }
+    }
+
+    function speakText(rawText, triggerBtn) {
+      if (!(`speechSynthesis` in window)) return;
+      const cleaned = cleanSpeechText(rawText);
+      if (!cleaned) return;
+
+      if (triggerBtn && triggerBtn.classList.contains(`is-speaking`)) {
+        stopSpeaking();
+        return;
+      }
+
+      stopSpeaking();
+      if (!selectedVoice) selectedVoice = pickBestKoreanVoice();
+
+      const utter = new SpeechSynthesisUtterance(cleaned);
+      utter.lang = `ko-KR`;
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.rate = appState.ttsRate;
+      utter.pitch = 1.05;
+      utter.volume = 1.0;
+
+      if (triggerBtn) {
+        currentUtteranceBtn = triggerBtn;
+        triggerBtn.classList.add(`is-speaking`);
+      }
+
+      utter.onend = function() {
+        if (currentUtteranceBtn) {
+          currentUtteranceBtn.classList.remove(`is-speaking`);
+          currentUtteranceBtn = null;
+        }
+      };
+      utter.onerror = function() {
+        if (currentUtteranceBtn) {
+          currentUtteranceBtn.classList.remove(`is-speaking`);
+          currentUtteranceBtn = null;
+        }
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleAutoTts() {
+      appState.autoTts = !appState.autoTts;
+      updateTtsUi();
+      saveAppState();
+      if (appState.autoTts) {
+        speakText(`자동 읽기가 켜졌어요.`);
+      } else {
+        stopSpeaking();
+      }
+    }
+
+    function toggleTtsSpeed() {
+      appState.ttsRate = appState.ttsRate <= 0.86 ? 0.90 : 0.85;
+      updateTtsUi();
+      saveAppState();
+      speakText(appState.ttsRate <= 0.86 ? `천천히 읽어 드릴게요.` : `부드러운 보통 속도로 읽어 드릴게요.`);
+    }
+
+    function updateTtsUi() {
+      const autoBtn = document.getElementById(`btn-auto-tts`);
+      const autoLabel = document.getElementById(`auto-tts-label`);
+      const speedLabel = document.getElementById(`tts-speed-label`);
+      if (autoBtn && autoLabel) {
+        autoBtn.setAttribute(`aria-pressed`, appState.autoTts ? `true` : `false`);
+        autoLabel.textContent = appState.autoTts ? `자동 읽기: 켜짐` : `자동 읽기: 꺼짐`;
+      }
+      if (speedLabel) {
+        speedLabel.textContent = appState.ttsRate <= 0.86 ? `속도: 천천히 (0.85)` : `속도: 보통 (0.90)`;
+      }
+    }
+
+    /* -------------------- Persistence (notebookAppApi) -------------------- */
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeScenarioId === `number`) appState.activeScenarioId = saved.activeScenarioId;
+            if (Array.isArray(saved.completedIds)) appState.completedIds = saved.completedIds;
+            if (saved.chats && typeof saved.chats === `object`) appState.chats = saved.chats;
+            if (typeof saved.autoTts === `boolean`) appState.autoTts = saved.autoTts;
+            if (typeof saved.ttsRate === `number`) appState.ttsRate = saved.ttsRate;
+            if (typeof saved.inputMode === `string`) appState.inputMode = saved.inputMode;
+          }
+        }
+      } catch (e) {
+        // Ignore and use default empty state
+      }
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeScenarioId: appState.activeScenarioId,
+            completedIds: appState.completedIds,
+            chats: appState.chats,
+            autoTts: appState.autoTts,
+            ttsRate: appState.ttsRate,
+            inputMode: appState.inputMode
+          });
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `한 번 더 누르면 초기화`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (span) span.textContent = `도장 초기화`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `도장 초기화`;
+
+      appState.completedIds = [];
+      appState.chats = {};
+      appState.activeScenarioId = 1;
+      saveAppState();
+      renderAll();
+      if (appState.autoTts) speakText(`모든 도장을 새로 시작할 수 있게 비웠어요.`);
+    }
+
+    /* -------------------- Scenario Logic & Rendering -------------------- */
+    function getScenarioById(id) {
+      return SCENARIOS.find(s => s.id === id) || SCENARIOS[0];
+    }
+
+    function ensureChatInitialized(scenario) {
+      const key = String(scenario.id);
+      if (!Array.isArray(appState.chats[key]) || appState.chats[key].length === 0) {
+        appState.chats[key] = [
+          {
+            role: `friend`,
+            sender: scenario.friend,
+            text: scenario.opening
+          }
+        ];
+      }
+      return appState.chats[key];
+    }
+
+    function selectScenario(id) {
+      stopSpeaking();
+      appState.activeScenarioId = id;
+      const hintBox = document.getElementById(`hint-box`);
+      const hintBtn = document.getElementById(`btn-toggle-hint`);
+      if (hintBox) hintBox.classList.remove(`is-visible`);
+      if (hintBtn) hintBtn.setAttribute(`aria-expanded`, `false`);
+
+      clearErrors();
+      saveAppState();
+      renderAll();
+
+      const sc = getScenarioById(id);
+      if (appState.autoTts) {
+        speakText(`${sc.friend}의 이야기입니다. ${sc.opening}`);
+      }
+    }
+
+    function goToNextScenario() {
+      const idx = SCENARIOS.findIndex(s => s.id === appState.activeScenarioId);
+      const next = SCENARIOS[(idx + 1) % SCENARIOS.length];
+      selectScenario(next.id);
+    }
+
+    function setScenarioFilter(filterType) {
+      appState.filter = filterType;
+      const btns = document.querySelectorAll(`.filter-chip`);
+      btns.forEach(b => {
+        b.classList.toggle(`is-active`, b.dataset.filter === filterType);
+      });
+      renderScenarioList();
+    }
+
+    function renderProgressStrip() {
+      const counter = document.getElementById(`stamp-counter`);
+      const cells = document.getElementById(`step-cells`);
+      if (counter) {
+        counter.textContent = `⭐ ${appState.completedIds.length} / ${SCENARIOS.length} 완료`;
+      }
+      if (!cells) return;
+      cells.innerHTML = ``;
+      SCENARIOS.forEach(sc => {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `step-cell`;
+        const isDone = appState.completedIds.includes(sc.id);
+        const isCurr = appState.activeScenarioId === sc.id;
+        if (isDone) btn.classList.add(`is-completed`);
+        if (isCurr) btn.classList.add(`is-current`);
+        btn.textContent = isDone ? `${sc.id}⭐` : String(sc.id);
+        btn.title = sc.title;
+        btn.setAttribute(`aria-label`, `${sc.title} ${isDone ? '완료됨' : '미완료'}`);
+        btn.onclick = function() { selectScenario(sc.id); };
+        cells.appendChild(btn);
+      });
+    }
+
+    function renderScenarioList() {
+      const list = document.getElementById(`scenario-list`);
+      if (!list) return;
+      list.innerHTML = ``;
+
+      const filtered = SCENARIOS.filter(sc => {
+        const done = appState.completedIds.includes(sc.id);
+        if (appState.filter === `done`) return done;
+        if (appState.filter === `todo`) return !done;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement(`p`);
+        empty.textContent = appState.filter === `done`
+          ? `아직 완료한 상황이 없어요. 친구와 첫 대화를 시작해 보세요!`
+          : `와! 10가지 상황을 모두 완료했어요! 참 잘했습니다 🌟`;
+        empty.style.color = `var(--on-surface-variant)`;
+        empty.style.padding = `var(--space-md)`;
+        list.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(sc => {
+        const isDone = appState.completedIds.includes(sc.id);
+        const isSel = appState.activeScenarioId === sc.id;
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `scenario-card` + (isSel ? ` is-selected` : ``);
+        btn.onclick = function() { selectScenario(sc.id); };
+
+        const top = document.createElement(`div`);
+        top.className = `scenario-card-top`;
+
+        const titleWrap = document.createElement(`span`);
+        titleWrap.className = `scenario-title-wrap`;
+
+        const emoji = document.createElement(`span`);
+        emoji.className = `scenario-emoji`;
+        emoji.setAttribute(`aria-hidden`, `true`);
+        emoji.textContent = sc.avatar;
+
+        const titleTxt = document.createElement(`span`);
+        titleTxt.textContent = sc.title;
+
+        titleWrap.appendChild(emoji);
+        titleWrap.appendChild(titleTxt);
+        top.appendChild(titleWrap);
+
+        const meta = document.createElement(`div`);
+        meta.className = `scenario-meta`;
+
+        const emoBadge = document.createElement(`span`);
+        emoBadge.className = `emotion-badge`;
+        emoBadge.textContent = sc.emotion;
+        meta.appendChild(emoBadge);
+
+        if (isDone) {
+          const doneBadge = document.createElement(`span`);
+          doneBadge.className = `done-badge`;
+          doneBadge.textContent = `⭐ 별 도장 완료`;
+          meta.appendChild(doneBadge);
+        }
+
+        btn.appendChild(top);
+        btn.appendChild(meta);
+        list.appendChild(btn);
+      });
+    }
+
+    function renderActiveContext() {
+      const sc = getScenarioById(appState.activeScenarioId);
+      const avatar = document.getElementById(`active-avatar`);
+      const name = document.getElementById(`active-friend-name`);
+      const emo = document.getElementById(`active-emotion-badge`);
+      const desc = document.getElementById(`active-context-desc`);
+      const hintText = document.getElementById(`hint-text`);
+      const banner = document.getElementById(`mission-banner`);
+
+      if (avatar) avatar.textContent = sc.avatar;
+      if (name) name.textContent = `${sc.friend}와 1:1 대화`;
+      if (emo) emo.textContent = `느끼는 감정: ${sc.emotion}`;
+      if (desc) desc.textContent = sc.context;
+      if (hintText) hintText.textContent = sc.hint;
+      if (banner) {
+        const isDone = appState.completedIds.includes(sc.id);
+        banner.classList.toggle(`is-visible`, isDone);
+      }
+
+      // Render scenario-specific stickers
+      const stickerGrid = document.getElementById(`sticker-grid`);
+      if (stickerGrid) {
+        stickerGrid.innerHTML = ``;
+        sc.stickers.forEach(st => {
+          const b = document.createElement(`button`);
+          b.type = `button`;
+          b.className = `sticker-btn`;
+          b.onclick = function() {
+            sendStudentMessage(`${st.text} ${st.emoji}`, true);
+          };
+
+          const eSpan = document.createElement(`span`);
+          eSpan.className = `sticker-emoji`;
+          eSpan.setAttribute(`aria-hidden`, `true`);
+          eSpan.textContent = st.emoji;
+
+          const tSpan = document.createElement(`span`);
+          tSpan.textContent = st.text;
+
+          b.appendChild(eSpan);
+          b.appendChild(tSpan);
+          stickerGrid.appendChild(b);
+        });
+      }
+    }
+
+    function renderChatFeed() {
+      const sc = getScenarioById(appState.activeScenarioId);
+      const feed = document.getElementById(`chat-feed`);
+      if (!feed) return;
+
+      const messages = ensureChatInitialized(sc);
+      feed.innerHTML = ``;
+
+      messages.forEach(msg => {
+        const row = document.createElement(`div`);
+
+        if (msg.role === `coach`) {
+          row.className = `msg-row is-coach`;
+          const card = document.createElement(`div`);
+          card.className = `coach-card` + (msg.isNudge ? ` is-nudge` : ``);
+
+          const textWrap = document.createElement(`div`);
+          textWrap.className = `coach-text-wrap`;
+          textWrap.textContent = msg.text;
+          card.appendChild(textWrap);
+
+          if (msg.badge) {
+            const pill = document.createElement(`span`);
+            pill.className = `skill-pill`;
+            pill.textContent = msg.badge;
+            card.appendChild(pill);
+          }
+
+          row.appendChild(card);
+        } else {
+          row.className = `msg-row ` + (msg.role === `student` ? `is-student` : `is-friend`);
+
+          const sender = document.createElement(`span`);
+          sender.className = `msg-sender`;
+          sender.textContent = msg.role === `student` ? `나` : `${sc.avatar} ${sc.friend}`;
+          row.appendChild(sender);
+
+          const wrap = document.createElement(`div`);
+          wrap.className = `msg-bubble-wrap`;
+
+          const bubble = document.createElement(`div`);
+          bubble.className = `msg-bubble`;
+          bubble.textContent = msg.text;
+          wrap.appendChild(bubble);
+
+          const ttsBtn = document.createElement(`button`);
+          ttsBtn.type = `button`;
+          ttsBtn.className = `msg-tts-btn`;
+          ttsBtn.setAttribute(`aria-label`, `이 말 읽어주기`);
+          ttsBtn.innerHTML = `🔊`;
+          ttsBtn.onclick = function() {
+            speakText(msg.text, ttsBtn);
+          };
+          wrap.appendChild(ttsBtn);
+
+          row.appendChild(wrap);
+        }
+
+        feed.appendChild(row);
+      });
+
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function readCurrentScenario() {
+      const sc = getScenarioById(appState.activeScenarioId);
+      const btn = document.getElementById(`btn-read-situation`);
+      speakText(`${sc.context} ${sc.friend}가 말해요. ${sc.opening}`, btn);
+    }
+
+    function toggleHint() {
+      const box = document.getElementById(`hint-box`);
+      const btn = document.getElementById(`btn-toggle-hint`);
+      if (!box || !btn) return;
+      const open = box.classList.toggle(`is-visible`);
+      btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+      if (open && appState.autoTts) {
+        const sc = getScenarioById(appState.activeScenarioId);
+        speakText(`공감 힌트! ${sc.hint}`);
+      }
+    }
+
+    /* -------------------- Empathy AI Response Engine -------------------- */
+    function evaluateEmpathyMessage(text, isFromSticker) {
+      const normalized = text.trim();
+
+      const harshRegex = /(몰라|싫어|귀찮|바보|시끄러|네 탓|네 잘못|꺼져|짜증|별로|안 해|그만해|웃기네)/;
+      if (harshRegex.test(normalized)) {
+        return {
+          status: `nudge`,
+          badge: `다시 생각해 봐요 💡`,
+          coachText: `앗, 이렇게 말하면 친구가 더 속상해할 수 있어요. "많이 속상했겠다"처럼 따뜻한 말로 다시 건네 볼까요? 😊`
+        };
+      }
+
+      const emotionRegex = /(속상|억울|아팠|아프|아파|힘들|힘드|떨리|떨려|긴장|걱정|놀랐|놀라|당황|슬프|슬퍼|아쉽|아쉬|서운|미안|부럽|부러|기쁘|기뻐|기분|축하|대단|멋지|멋져|최고|잘했|고생|마음|그랬구나|이해|믿어|힘내)/;
+      const helpRegex = /(도와|같이|함께|보건실|선생님|물|고쳐|고칠|충전|연습|찬성|좋아|좋은 생각|나도|화이팅|파이팅|잘할|괜찮|응원|들어줄|눈|숨|쉬어|모아|꾸며|말해 보|확인)/;
+
+      const hasEmotion = emotionRegex.test(normalized);
+      const hasHelp = helpRegex.test(normalized);
+
+      if (isFromSticker || hasEmotion || hasHelp) {
+        let skill = `마음 읽기 💗`;
+        if (hasEmotion && hasHelp) skill = `완벽한 공감 🌟`;
+        else if (hasHelp) skill = `따뜻한 응원·도움 🤝`;
+
+        return {
+          status: `success`,
+          badge: `${skill} ⭐`,
+          coachText: `우와! 친구의 마음을 따뜻하게 알아주고 공감해 주었어요! 별 도장을 획득했어요!`
+        };
+      }
+
+      if (normalized.length >= 8 && /(겠다|해요|줄게|하자|고마워|좋겠다|어때|할게)/.test(normalized)) {
+        return {
+          status: `success`,
+          badge: `따뜻한 대화 💛 ⭐`,
+          coachText: `참 다정하게 대답해 주었네요! 친구의 마음이 한결 편안해졌어요!`
+        };
+      }
+
+      return {
+        status: `short`,
+        badge: `한 마디 더! 💬`,
+        coachText: `짧은 대답도 고마워요! 여기에 "많이 놀랐겠다"나 "내가 도와줄게" 같은 따뜻한 말을 더해 보면 어떨까요? 💛`
+      };
+    }
+
+    function sendStudentMessage(rawText, isFromSticker) {
+      const text = (rawText || ``).trim();
+      if (!text) return false;
+
+      clearErrors();
+      const sc = getScenarioById(appState.activeScenarioId);
+      const messages = ensureChatInitialized(sc);
+
+      // Push student message
+      messages.push({
+        role: `student`,
+        sender: `나`,
+        text: text
+      });
+
+      const evaluation = evaluateEmpathyMessage(text, !!isFromSticker);
+      const alreadyDone = appState.completedIds.includes(sc.id);
+      const studentTurnCount = messages.filter(m => m.role === `student`).length;
+
+      let replyToSpeak = ``;
+
+      if (evaluation.status === `success`) {
+        if (!alreadyDone) {
+          appState.completedIds.push(sc.id);
+        }
+        messages.push({
+          role: `coach`,
+          isNudge: false,
+          text: evaluation.coachText,
+          badge: evaluation.badge
+        });
+
+        const friendReply = studentTurnCount <= 1 ? sc.followUp : sc.closingReply;
+        messages.push({
+          role: `friend`,
+          sender: sc.friend,
+          text: friendReply
+        });
+        replyToSpeak = `${friendReply}`;
+      } else {
+        messages.push({
+          role: `coach`,
+          isNudge: true,
+          text: evaluation.coachText,
+          badge: evaluation.badge
+        });
+        replyToSpeak = evaluation.coachText;
+      }
+
+      saveAppState();
+      renderProgressStrip();
+      renderScenarioList();
+      renderActiveContext();
+      renderChatFeed();
+
+      if (appState.autoTts && replyToSpeak) {
+        speakText(replyToSpeak);
+      }
+      return true;
+    }
+
+    /* -------------------- UDL Input Methods -------------------- */
+    function switchInputMode(mode) {
+      appState.inputMode = mode;
+      clearErrors();
+
+      const modes = [`stickers`, `voice`, `text`];
+      modes.forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const panel = document.getElementById(`panel-${m}`);
+        const active = m === mode;
+        if (tab) {
+          tab.classList.toggle(`is-active`, active);
+          tab.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+        if (panel) {
+          panel.classList.toggle(`is-active`, active);
+        }
+      });
+
+      saveAppState();
+    }
+
+    function insertStarter(phrase) {
+      const box = document.getElementById(`text-input-box`);
+      if (!box) return;
+      box.value = (box.value ? box.value + ` ` : ``) + phrase;
+      box.focus();
+    }
+
+    function submitTextMessage() {
+      const box = document.getElementById(`text-input-box`);
+      const err = document.getElementById(`text-error`);
+      if (!box) return;
+      const val = box.value.trim();
+      if (val.length < 2) {
+        if (err) err.textContent = `친구에게 보낼 말을 두 글자 이상 써 주세요.`;
+        box.focus();
+        return;
+      }
+      if (sendStudentMessage(val, false)) {
+        box.value = ``;
+      }
+    }
+
+    function submitVoiceMessage() {
+      const box = document.getElementById(`voice-transcript`);
+      const err = document.getElementById(`voice-error`);
+      if (!box) return;
+      const val = box.value.trim();
+      if (val.length < 2) {
+        if (err) err.textContent = `먼저 마이크 버튼을 눌러 말하거나 글자를 입력해 주세요.`;
+        return;
+      }
+      if (sendStudentMessage(val, false)) {
+        box.value = ``;
+      }
+    }
+
+    function clearErrors() {
+      const e1 = document.getElementById(`text-error`);
+      const e2 = document.getElementById(`voice-error`);
+      if (e1) e1.textContent = ``;
+      if (e2) e2.textContent = ``;
+    }
+
+    /* -------------------- Speech-to-Text (Web Speech API) -------------------- */
+    function toggleVoiceRecognition() {
+      const statusEl = document.getElementById(`voice-status`);
+      const errEl = document.getElementById(`voice-error`);
+      const micBtn = document.getElementById(`btn-mic-toggle`);
+      const micLabel = document.getElementById(`mic-btn-label`);
+      const transcriptBox = document.getElementById(`voice-transcript`);
+
+      if (errEl) errEl.textContent = ``;
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        if (errEl) {
+          errEl.textContent = `이 브라우저에서는 음성 인식이 지원되지 않아요. 크롬(Chrome) 브라우저를 쓰거나 '스티커'·'글자' 입력을 이용해 주세요.`;
+        }
+        return;
+      }
+
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      stopSpeaking();
+      recognition = new SpeechRec();
+      recognition.lang = `ko-KR`;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+      recognition.continuous = false;
+
+      recognition.onstart = function() {
+        isListening = true;
+        if (micBtn) micBtn.classList.add(`is-listening`);
+        if (micLabel) micLabel.textContent = `말씀하세요… (누르면 멈춤)`;
+        if (statusEl) statusEl.textContent = `🎤 소리를 듣고 있어요! 편하게 말씀하세요.`;
+      };
+
+      recognition.onresult = function(event) {
+        let finalStr = ``;
+        let interimStr = ``;
+        for (let i = 0; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalStr += piece;
+          else interimStr += piece;
+        }
+        if (transcriptBox) {
+          transcriptBox.value = (finalStr || interimStr).trim();
+        }
+      };
+
+      recognition.onerror = function(event) {
+        isListening = false;
+        if (micBtn) micBtn.classList.remove(`is-listening`);
+        if (micLabel) micLabel.textContent = `마이크 누르고 말하기`;
+        if (statusEl) statusEl.textContent = `다시 시도하거나 아래 칸에 직접 입력해 보세요.`;
+        if (errEl) {
+          if (event.error === `not-allowed`) {
+            errEl.textContent = `마이크 권한이 꺼져 있어요. 주소창 옆 마이크 허용을 켜 주세요.`;
+          } else if (event.error === `no-speech`) {
+            errEl.textContent = `목소리가 들리지 않았어요. 마이크에 조금 더 가까이에서 말해 볼까요?`;
+          } else {
+            errEl.textContent = `음성 인식을 잠깐 사용할 수 없어요. 글자나 스티커로 답해 보세요.`;
+          }
+        }
+      };
+
+      recognition.onend = function() {
+        isListening = false;
+        if (micBtn) micBtn.classList.remove(`is-listening`);
+        if (micLabel) micLabel.textContent = `마이크 누르고 말하기`;
+        if (statusEl) statusEl.textContent = `확인 후 '보내기' 버튼을 눌러 친구에게 전해 주세요!`;
+      };
+
+      try {
+        recognition.start();
+      } catch (e) {
+        if (errEl) errEl.textContent = `마이크를 시작하지 못했어요. 잠시 후 다시 눌러 주세요.`;
+      }
+    }
+
+    function renderAll() {
+      updateTtsUi();
+      renderProgressStrip();
+      renderScenarioList();
+      renderActiveContext();
+      renderChatFeed();
+      switchInputMode(appState.inputMode || `stickers`);
+    }
+
+    /* Enter-to-send accessibility on textareas */
+    function bindKeyboardShortcuts() {
+      const textBox = document.getElementById(`text-input-box`);
+      if (textBox) {
+        textBox.addEventListener(`keydown`, function(e) {
+          if (e.key === `Enter` && !e.shiftKey) {
+            e.preventDefault();
+            submitTextMessage();
+          }
+        });
+      }
+      const voiceBox = document.getElementById(`voice-transcript`);
+      if (voiceBox) {
+        voiceBox.addEventListener(`keydown`, function(e) {
+          if (e.key === `Enter` && !e.shiftKey) {
+            e.preventDefault();
+            submitVoiceMessage();
+          }
+        });
+      }
+    }
+
+    async function initApp() {
+      initVoices();
+      await loadSavedState();
+      bindKeyboardShortcuts();
+      renderAll();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
