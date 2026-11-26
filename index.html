@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전래동화로 배우는 바른 인사말</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 가독성이 뛰어난 Noto Sans KR과 친근한 Jua 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            display: ['"Jua"', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            hanji: '#FDFBF7',
+            warmcard: '#FFFFFF',
+            primary: '#2563EB',
+            accent: '#F59E0B',
+            success: '#16A34A',
+            softblue: '#EFF6FF',
+            softamber: '#FFFBEB',
+            softgreen: '#F0FDF4',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 느린학습자를 위한 편안한 읽기 환경 및 애니메이션 */
+    body {
+      background-color: #FDFBF7;
+      color: #1F2937;
+      word-break: keep-all; /* 한글 단어가 중간에 끊기지 않게 설정 */
+      line-height: 1.7;
+    }
+
+    .font-display {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+    }
+
+    /* 부드러운 등장 애니메이션 */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    /* 정답 축하 바운스 */
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      60% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.35s ease-out forwards;
+    }
+
+    /* 포커스 링 강조 (접근성 향상) */
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid #2563EB;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 상단 헤더 영역 -->
+  <header class="bg-white border-b-2 border-amber-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- 앱 로고 및 제목 -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-2xl shadow-sm" aria-hidden="true">
+          🙇
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl text-slate-800 tracking-wide leading-tight">
+            전래동화로 배우는 바른 인사말
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">
+            천천히 보고, 들으며 익히는 일상생활 인사 공부
+          </p>
+        </div>
+      </div>
+
+      <!-- 학습 보조 도구 (글자 크기, 읽기 속도, 소리 켜기/끄기) -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- 읽기 속도 조절 -->
+        <button
+          id="btn-speed"
+          type="button"
+          onclick="toggleSpeechSpeed()"
+          class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-sm font-bold flex items-center gap-1.5 transition"
+          title="음성 읽기 속도를 바꿉니다"
+        >
+          <span>🐢</span>
+          <span id="speed-label">천천히 읽기</span>
+        </button>
+
+        <!-- 글자 크기 조절 -->
+        <button
+          id="btn-fontsize"
+          type="button"
+          onclick="toggleFontSize()"
+          class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-sm font-bold flex items-center gap-1.5 transition"
+          title="글자 크기를 크게 바꿉니다"
+        >
+          <span>🔍</span>
+          <span id="fontsize-label">글자 크게</span>
+        </button>
+
+        <!-- 전체 진행도 표시 -->
+        <div class="px-3 py-2 rounded-xl bg-green-50 border border-green-200 text-green-800 text-sm font-bold flex items-center gap-1.5">
+          <span>⭐</span>
+          <span id="header-progress">0 / 10 완료</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 메인 3단계 내비게이션 탭 -->
+    <nav class="max-w-5xl mx-auto px-4 pb-3 pt-1" aria-label="학습 단계 선택">
+      <div class="grid grid-cols-3 gap-2 sm:gap-3">
+        <button
+          id="tab-how"
+          type="button"
+          onclick="switchTab('how')"
+          class="tab-btn py-3 px-2 sm:px-4 rounded-2xl font-bold text-sm sm:text-base transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-2"
+        >
+          <span class="text-xl">1️⃣</span>
+          <span>바르게 인사하는 방법</span>
+        </button>
+        <button
+          id="tab-why"
+          type="button"
+          onclick="switchTab('why')"
+          class="tab-btn py-3 px-2 sm:px-4 rounded-2xl font-bold text-sm sm:text-base transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-2"
+        >
+          <span class="text-xl">2️⃣</span>
+          <span>인사말이 필요한 이유</span>
+        </button>
+        <button
+          id="tab-story"
+          type="button"
+          onclick="switchTab('story')"
+          class="tab-btn py-3 px-2 sm:px-4 rounded-2xl font-bold text-sm sm:text-base transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-2"
+        >
+          <span class="text-xl">3️⃣</span>
+          <span>전래동화 인사 연습</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 메인 콘텐츠 영역 -->
+  <main id="app-content" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+    <!-- 자바스크립트로 각 탭의 내용이 동적으로 렌더링됩니다 -->
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-5xl mx-auto px-4 text-center text-sm text-slate-500">
+      🔊 스피커 버튼을 누르면 글자를 소리로 읽어줍니다. 천천히 따라 해 보세요!
+    </div>
+  </footer>
+
+  <!-- 완료 축하 모달 (alert 대신 사용) -->
+  <div id="celebration-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-4 border-amber-300 animate-pop">
+      <div class="text-6xl mb-4">🏆</div>
+      <h2 class="font-display text-3xl text-slate-800 mb-2">정말 잘했어요!</h2>
+      <p class="text-slate-600 text-lg mb-6">
+        5편의 전래동화 속 10가지 인사말을<br />
+        모두 바르게 익혔어요!<br />
+        이제 일상생활에서도 멋지게 인사해 보아요.
+      </p>
+      <div class="flex flex-col gap-3">
+        <button
+          type="button"
+          onclick="closeCelebrationModal()"
+          class="w-full py-3.5 rounded-2xl bg-primary hover:bg-blue-700 text-white font-bold text-lg shadow-md transition"
+        >
+          계속 둘러보기
+        </button>
+        <button
+          type="button"
+          onclick="resetAllProgress()"
+          class="w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base transition"
+        >
+          처음부터 다시 연습하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 학습 데이터 정의 (느린학습자 맞춤형 쉬운 문장과 명확한 핵심 개념)
+    // =========================================================================
+
+    // [탭 1] 바르게 인사하는 4가지 방법
+    const HOW_TO_GREET = [
+      {
+        step: 1,
+        emoji: "👀",
+        title: "상대방의 눈을 보아요",
+        summary: "인사할 때는 바닥이나 다른 곳을 보지 않고, 상대방의 눈이나 얼굴을 부드럽게 바라보아요.",
+        tip: "눈을 오래 보기 어렵다면, 상대방의 코나 미간을 바라보아도 괜찮아요!",
+        color: "bg-blue-50 border-blue-200 text-blue-900"
+      },
+      {
+        step: 2,
+        emoji: "😊",
+        title: "밝은 표정으로 웃어요",
+        summary: "찡그리거나 무표정한 얼굴보다 입꼬리를 살짝 올려 반가운 마음을 보여 주어요.",
+        tip: "거울을 보며 살짝 미소 짓는 연습을 하면 자연스러워져요.",
+        color: "bg-amber-50 border-amber-200 text-amber-900"
+      },
+      {
+        step: 3,
+        emoji: "🗣️",
+        title: "알맞은 크기로 또박또박 말해요",
+        summary: "너무 작게 속삭이지 않고, 상대방이 잘 들을 수 있도록 바른 목소리로 말해요.",
+        tip: "어른께는 '~하세요', 친구에게는 '안녕!'처럼 상대에 맞게 말해요.",
+        color: "bg-green-50 border-green-200 text-green-900"
+      },
+      {
+        step: 4,
+        emoji: "🙇",
+        title: "공손하게 고개나 허리를 숙여요",
+        summary: "어른이나 선생님께 인사할 때는 두 손을 모으고 고개와 허리를 살짝 숙여 예의를 지켜요.",
+        tip: "친구와 인사할 때는 가볍게 손을 흔들거나 고개를 끄덕여도 좋아요.",
+        color: "bg-purple-50 border-purple-200 text-purple-900"
+      }
+    ];
+
+    // [탭 2] 바른 인사말이 필요한 4가지 이유
+    const WHY_GREET = [
+      {
+        emoji: "💛",
+        title: "서로의 마음이 따뜻해져요",
+        desc: "밝은 인사를 건네면 나도 기분이 좋아지고, 인사를 받는 사람도 하루가 즐거워져요.",
+        example: "예시: 아침에 '안녕하세요!' 하고 웃으면 교실 분위기가 환해져요."
+      },
+      {
+        emoji: "🤝",
+        title: "서로를 존중하는 마음이 전해져요",
+        desc: "인사는 '당신을 소중하게 생각해요'라는 마음을 말과 행동으로 표현하는 약속이에요.",
+        example: "예시: 어른께 공손히 인사하면 예의 바른 사람으로 인정받아요."
+      },
+      {
+        emoji: "👫",
+        title: "좋은 친구와 이웃이 생겨요",
+        desc: "먼저 다정하게 인사하면 어색한 사이도 금방 친해지고, 좋은 친구를 사귈 수 있어요.",
+        example: "예시: 새 학기에 '안녕, 반가워!'라고 먼저 말하면 친구가 생겨요."
+      },
+      {
+        emoji: "🌈",
+        title: "고마움과 미안함을 잘 전할 수 있어요",
+        desc: "도움을 받았을 때나 실수했을 때 바른 인사말을 쓰면 오해가 풀리고 사이가 더 좋아져요.",
+        example: "예시: '고마워', '미안해'라는 말 한마디가 큰 힘을 발휘해요."
+      }
+    ];
+
+    // [탭 3] 전래동화 5편 × 각 2장면 (총 10장면)
+    const FOLKTALES = [
+      {
+        id: "kongjwi",
+        title: "콩쥐팥쥐",
+        emoji: "🐸",
+        themeColor: "bg-rose-50 border-rose-200 text-rose-900",
+        badgeColor: "bg-rose-100 text-rose-800",
+        shortDesc: "도움을 받았을 때와 잘못을 뉘우칠 때의 인사",
+        scenes: [
+          {
+            id: "kongjwi-1",
+            sceneNumber: 1,
+            situationTag: "감사 인사하기",
+            illustration: "🐂 🐸 🌾",
+            storyText: "콩쥐가 힘든 밭일을 하고 있을 때, 착한 검은 소와 두꺼비가 나타나 일을 도와주었어요. 콩쥐는 고마운 마음을 담아 뭐라고 인사할까요?",
+            question: "도움을 받았을 때 하는 바른 인사말은?",
+            correctAnswer: "도와주셔서 정말 감사합니다!",
+            choices: [
+              { text: "도와주셔서 정말 감사합니다!", isCorrect: true, feedback: "맞아요! 도움을 받았을 때는 마음을 담아 감사 인사를 해요." },
+              { text: "저리 가세요. 혼자 할래요.", isCorrect: false, feedback: "상대방이 서운할 수 있어요. 고마운 마음을 전하는 말을 골라 볼까요?" },
+              { text: "안녕히 주무세요!", isCorrect: false, feedback: "이 말은 밤에 자기 전에 하는 인사예요. 고마울 때 하는 말을 찾아보아요." }
+            ],
+            hint: "힌트: '고맙습니다' 또는 '감사합니다'라는 말을 넣어 보세요.",
+            acceptedKeywords: ["감사", "고마", "고맙"],
+            dailyLifeTip: "일상생활에서도 친구나 가족이 나를 도와주었을 때 '도와줘서 고마워!', '감사합니다!'라고 말해 보세요."
+          },
+          {
+            id: "kongjwi-2",
+            sceneNumber: 2,
+            situationTag: "사과 인사하기",
+            illustration: "😢 🙏 👧",
+            storyText: "팥쥐가 그동안 콩쥐를 괴롭혔던 잘못을 깊이 뉘우쳤어요. 콩쥐에게 진심으로 용서를 구할 때 뭐라고 말해야 할까요?",
+            question: "잘못을 했을 때 하는 바른 인사말은?",
+            correctAnswer: "그동안 잘못했어. 정말 미안해.",
+            choices: [
+              { text: "네가 먼저 잘못했잖아!", isCorrect: false, feedback: "남 탓을 하면 화해하기 어려워요. 진심으로 사과하는 말을 골라 볼까요?" },
+              { text: "그동안 잘못했어. 정말 미안해.", isCorrect: true, feedback: "아주 잘했어요! 잘못을 인정하고 진심으로 사과하는 멋진 말이에요." },
+              { text: "잘 먹겠습니다!", isCorrect: false, feedback: "이 말은 밥을 먹기 전에 하는 인사예요. 사과하는 말을 찾아보아요." }
+            ],
+            hint: "힌트: '미안해' 또는 '죄송합니다', '잘못했어'라는 말을 넣어 보세요.",
+            acceptedKeywords: ["미안", "죄송", "잘못"],
+            dailyLifeTip: "실수하거나 친구의 마음을 아프게 했을 때는 미루지 말고 바로 '미안해'라고 사과해요."
+          }
+        ]
+      },
+      {
+        id: "sunmoon",
+        title: "해와 달이 된 오누이",
+        emoji: "🌞",
+        themeColor: "bg-amber-50 border-amber-200 text-amber-900",
+        badgeColor: "bg-amber-100 text-amber-800",
+        shortDesc: "외출할 때와 집에 돌아왔을 때의 인사",
+        scenes: [
+          {
+            id: "sunmoon-1",
+            sceneNumber: 1,
+            situationTag: "배웅 인사하기",
+            illustration: "👩 🧺 👋",
+            storyText: "어머니가 떡을 팔러 고개 너머 장터로 나가려고 해요. 집에 남는 오누이는 나가시는 어머니께 뭐라고 인사할까요?",
+            question: "가족이 밖에 나갈 때 하는 바른 인사말은?",
+            correctAnswer: "어머니, 잘 다녀오세요!",
+            choices: [
+              { text: "어머니, 잘 다녀오세요!", isCorrect: true, feedback: "정답이에요! 밖으로 나가시는 분께는 밝게 배웅 인사를 해요." },
+              { text: "어머니, 다녀오셨어요?", isCorrect: false, feedback: "이 말은 집에 돌아오셨을 때 하는 인사예요. 나가실 때 하는 말을 찾아보아요." },
+              { text: "빨리 나가세요!", isCorrect: false, feedback: "조금 무례하게 들릴 수 있어요. 따뜻하게 배웅하는 말을 골라 볼까요?" }
+            ],
+            hint: "힌트: '다녀오세요' 또는 '조심히 가세요'라는 말을 넣어 보세요.",
+            acceptedKeywords: ["다녀오세", "다녀오십", "조심히"],
+            dailyLifeTip: "부모님이 출근하시거나 외출하실 때 현관에서 '잘 다녀오세요!'라고 인사해 보세요."
+          },
+          {
+            id: "sunmoon-2",
+            sceneNumber: 2,
+            situationTag: "맞이 인사하기",
+            illustration: "🏠 👩 👧👦",
+            storyText: "해가 지고, 일을 마친 어머니가 집으로 무사히 돌아오셨어요. 오누이는 반갑게 문을 열어 드리며 뭐라고 인사할까요?",
+            question: "가족이 집에 돌아왔을 때 하는 바른 인사말은?",
+            correctAnswer: "어머니, 다녀오셨어요?",
+            choices: [
+              { text: "잘 자요!", isCorrect: false, feedback: "이 말은 잠자리에 들 때 하는 인사예요. 돌아오신 분을 반기는 말을 골라 볼까요?" },
+              { text: "어머니, 다녀오셨어요?", isCorrect: true, feedback: "맞아요! 집에 돌아오신 가족을 반갑게 맞이하는 바른 인사예요." },
+              { text: "처음 뵙겠습니다.", isCorrect: false, feedback: "이 말은 처음 만난 사람에게 하는 인사예요." }
+            ],
+            hint: "힌트: '다녀오셨어요' 또는 '어서 오세요'라는 말을 넣어 보세요.",
+            acceptedKeywords: ["다녀오셨", "어서 오", "어서오", "오셨"],
+            dailyLifeTip: "가족이 집에 돌아왔을 때 휴대폰만 보지 말고, 반갑게 '다녀오셨어요?'라고 맞이해요."
+          }
+        ]
+      },
+      {
+        id: "patjuk",
+        title: "팥죽할멈과 호랑이",
+        emoji: "🥣",
+        themeColor: "bg-orange-50 border-orange-200 text-orange-900",
+        badgeColor: "bg-orange-100 text-orange-800",
+        shortDesc: "식사하기 전과 식사를 마친 후의 인사",
+        scenes: [
+          {
+            id: "patjuk-1",
+            sceneNumber: 1,
+            situationTag: "식사 전 인사하기",
+            illustration: "👵 🥣 🌰🐢",
+            storyText: "팥죽할머니가 알밤, 자라, 멍석 친구들에게 김이 모락모락 나는 맛있는 팥죽을 나누어 주셨어요. 먹기 전에 뭐라고 인사할까요?",
+            question: "음식을 먹기 전에 하는 바른 인사말은?",
+            correctAnswer: "할머니, 잘 먹겠습니다!",
+            choices: [
+              { text: "할머니, 잘 먹겠습니다!", isCorrect: true, feedback: "정답이에요! 음식을 준비해 주신 분께 감사하며 먹기 전에 인사해요." },
+              { text: "할머니, 잘 먹었습니다!", isCorrect: false, feedback: "아직 먹기 전이에요! 먹기 전에 하는 인사를 다시 골라 볼까요?" },
+              { text: "맛없을 것 같아요.", isCorrect: false, feedback: "정성껏 음식을 만들어 주신 분의 마음이 상해요. 감사하는 말을 골라 보아요." }
+            ],
+            hint: "힌트: '잘 먹겠습니다'라는 말을 넣어 보세요.",
+            acceptedKeywords: ["잘 먹겠", "잘먹겠", "맛있게 먹"],
+            dailyLifeTip: "학교 급식실이나 집에서 밥을 먹기 전에 '잘 먹겠습니다!'라고 인사하는 습관을 들여요."
+          },
+          {
+            id: "patjuk-2",
+            sceneNumber: 2,
+            situationTag: "식사 후 인사하기",
+            illustration: "😋 🥣 ✨",
+            storyText: "친구들이 할머니가 끓여주신 팥죽을 한 그릇 뚝딱 맛있게 다 먹었어요. 식사를 마친 뒤에 뭐라고 인사할까요?",
+            question: "음식을 다 먹고 난 뒤에 하는 바른 인사말은?",
+            correctAnswer: "할머니, 잘 먹었습니다!",
+            choices: [
+              { text: "할머니, 잘 다녀오세요!", isCorrect: false, feedback: "이 말은 외출할 때 하는 인사예요. 다 먹은 뒤에 하는 말을 찾아보아요." },
+              { text: "할머니, 잘 먹겠습니다!", isCorrect: false, feedback: "이 말은 먹기 전에 하는 인사예요. 다 먹고 난 뒤의 인사를 골라 볼까요?" },
+              { text: "할머니, 잘 먹었습니다!", isCorrect: true, feedback: "아주 잘했어요! 식사를 마친 뒤에는 '잘 먹었습니다!'라고 인사해요." }
+            ],
+            hint: "힌트: '잘 먹었습니다'라는 말을 넣어 보세요.",
+            acceptedKeywords: ["잘 먹었", "잘먹었", "맛있게 잘"],
+            dailyLifeTip: "식사를 마친 뒤에는 그릇을 정리하며 '잘 먹었습니다!'라고 감사 인사를 전해요."
+          }
+        ]
+      },
+      {
+        id: "hokburi",
+        title: "혹부리영감",
+        emoji: "👹",
+        themeColor: "bg-emerald-50 border-emerald-200 text-emerald-900",
+        badgeColor: "bg-emerald-100 text-emerald-800",
+        shortDesc: "처음 만났을 때와 헤어질 때의 인사",
+        scenes: [
+          {
+            id: "hokburi-1",
+            sceneNumber: 1,
+            situationTag: "만났을 때 인사하기",
+            illustration: "👴 🎶 👹",
+            storyText: "산속 빈집에서 착한 혹부리영감님이 도깨비들을 처음 만났어요. 도깨비들과 반갑게 인사를 나눌 때 뭐라고 말할까요?",
+            question: "누군가를 처음 만났을 때 하는 바른 인사말은?",
+            correctAnswer: "안녕하세요! 만나서 반갑습니다.",
+            choices: [
+              { text: "안녕하세요! 만나서 반갑습니다.", isCorrect: true, feedback: "맞아요! 처음 만났을 때는 밝은 목소리로 안녕하세요, 반갑습니다라고 인사해요." },
+              { text: "안녕히 가세요!", isCorrect: false, feedback: "이 말은 헤어질 때 하는 인사예요. 처음 만났을 때 하는 말을 골라 보아요." },
+              { text: "누구세요? 왜 왔어요?", isCorrect: false, feedback: "조금 딱딱하게 들릴 수 있어요. 반갑게 인사하는 말을 찾아볼까요?" }
+            ],
+            hint: "힌트: '안녕하세요' 또는 '반갑습니다'라는 말을 넣어 보세요.",
+            acceptedKeywords: ["안녕하", "반갑", "반가워", "안녕"],
+            dailyLifeTip: "새 친구나 선생님을 만났을 때 눈을 맞추고 '안녕하세요! 반갑습니다.'라고 인사해 보세요."
+          },
+          {
+            id: "hokburi-2",
+            sceneNumber: 2,
+            situationTag: "헤어질 때 인사하기",
+            illustration: "👴 👋 👹🌕",
+            storyText: "신나게 노래를 부르며 즐겁게 놀고, 이제 영감님이 집으로 돌아갈 시간이에요. 도깨비들과 헤어질 때 뭐라고 인사할까요?",
+            question: "즐겁게 놀고 헤어질 때 하는 바른 인사말은?",
+            correctAnswer: "안녕히 계세요! 다음에 또 만나요.",
+            choices: [
+              { text: "잘 먹겠습니다!", isCorrect: false, feedback: "이 말은 식사 전에 하는 인사예요. 헤어질 때 하는 인사를 골라 볼까요?" },
+              { text: "안녕히 계세요! 다음에 또 만나요.", isCorrect: true, feedback: "정답이에요! 남는 사람에게는 '안녕히 계세요', 떠나는 사람에게는 '안녕히 가세요'라고 해요." },
+              { text: "죄송합니다!", isCorrect: false, feedback: "잘못한 일이 없으니 사과할 필요는 없어요. 헤어질 때 하는 인사를 찾아보아요." }
+            ],
+            hint: "힌트: '안녕히 계세요' 또는 '잘 있어', '또 만나요'라는 말을 넣어 보세요.",
+            acceptedKeywords: ["안녕히", "또 만나", "잘 가", "잘 있"],
+            dailyLifeTip: "학교나 학원이 끝나고 집으로 갈 때 선생님께 '안녕히 계세요!', 친구에게 '잘 가, 내일 봐!'라고 인사해요."
+          }
+        ]
+      },
+      {
+        id: "brothers",
+        title: "우애 좋은 형제",
+        emoji: "🌾",
+        themeColor: "bg-sky-50 border-sky-200 text-sky-900",
+        badgeColor: "bg-sky-100 text-sky-800",
+        shortDesc: "아침에 일어났을 때와 수고한 분께 드리는 인사",
+        scenes: [
+          {
+            id: "brothers-1",
+            sceneNumber: 1,
+            situationTag: "아침 인사하기",
+            illustration: "🌅 👨 👦",
+            storyText: "화창한 아침이 되었어요. 동생이 잠에서 깨어 마당에서 형님을 만났어요. 동생은 형님께 뭐라고 아침 인사를 할까요?",
+            question: "아침에 어른이나 윗사람을 만났을 때 하는 인사말은?",
+            correctAnswer: "형님, 안녕히 주무셨어요?",
+            choices: [
+              { text: "형님, 안녕히 주무셨어요?", isCorrect: true, feedback: "아주 잘했어요! 아침에는 윗사람께 '안녕히 주무셨어요?'라고 인사해요." },
+              { text: "형님, 안녕히 주무세요!", isCorrect: false, feedback: "이 말은 밤에 자기 전에 하는 인사예요. 아침에 일어나서 하는 인사를 골라 보아요." },
+              { text: "형님, 잘 먹었습니다!", isCorrect: false, feedback: "이 말은 밥을 다 먹은 뒤에 하는 인사예요." }
+            ],
+            hint: "힌트: '안녕히 주무셨어요' 또는 '잘 주무셨어요', '좋은 아침'이라는 말을 넣어 보세요.",
+            acceptedKeywords: ["주무셨", "잘 잤", "좋은 아침", "안녕하"],
+            dailyLifeTip: "아침에 일어나면 부모님이나 할머니, 할아버지께 '안녕히 주무셨어요?'라고 인사해 보세요."
+          },
+          {
+            id: "brothers-2",
+            sceneNumber: 2,
+            situationTag: "수고 인사하기",
+            illustration: "🌾 🤝 🌙",
+            storyText: "형과 동생은 서로를 아끼며 온종일 열심히 농사일을 했어요. 하루 일을 마치고 땀을 닦으며 서로에게 뭐라고 인사할까요?",
+            question: "열심히 일하거나 애쓴 사람에게 하는 바른 인사말은?",
+            correctAnswer: "오늘도 수고 많으셨어요!",
+            choices: [
+              { text: "왜 이것밖에 못 했어요?", isCorrect: false, feedback: "상대방의 마음을 상하게 하는 말이에요. 따뜻하게 격려하는 말을 골라 볼까요?" },
+              { text: "오늘도 수고 많으셨어요!", isCorrect: true, feedback: "정답이에요! 애쓴 사람에게 '수고 많으셨어요'라고 말하면 큰 힘이 나요." },
+              { text: "처음 뵙겠습니다!", isCorrect: false, feedback: "이미 잘 아는 형제 사이예요. 하루 동안 고생한 마음을 알아주는 말을 찾아보아요." }
+            ],
+            hint: "힌트: '수고' 또는 '고생', '고마워'라는 말을 넣어 보세요.",
+            acceptedKeywords: ["수고", "고생", "감사", "고마"],
+            dailyLifeTip: "수업을 마친 선생님이나 일하고 오신 부모님께 '오늘도 수고 많으셨어요!'라고 말해 보세요."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 앱 상태 관리
+    // =========================================================================
+    const state = {
+      activeTab: 'how',             // 'how' | 'why' | 'story'
+      selectedStoryId: 'kongjwi',   // 현재 선택된 전래동화 ID
+      selectedSceneIndex: 0,        // 0 또는 1 (동화당 2장면)
+      practiceMode: 'connect',      // 'connect' (연결하기) | 'type' (직접 입력하기)
+      completedScenes: new Set(),   // 완료한 장면 ID 저장
+      speechRate: 0.85,             // 기본 천천히 읽기 (느린학습자 배려)
+      isLargeText: false,           // 글자 크게 보기 토글
+      lastFeedback: null,           // { isCorrect: boolean, message: string, showTip: boolean }
+      selectedChoiceIndex: null,    // 연결하기 모드에서 선택한 보기 인덱스
+      typedInput: '',               // 입력하기 모드에서 입력한 텍스트
+      showHint: false,              // 입력하기 모드 힌트 표시 여부
+      celebrationShown: false       // 10개 모두 완료 시 모달 중복 방지
+    };
+
+    // =========================================================================
+    // 3. 음성 읽기 (Web Speech API) 및 부드러운 효과음 (Web Audio API)
+    // =========================================================================
+    function speakText(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ko-KR';
+        utterance.rate = state.speechRate;
+        utterance.pitch = 1.0;
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.warn('음성 읽기 기능을 사용할 수 없습니다:', err);
+      }
+    }
+
+    function playSound(type) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        const ctx = new AudioContextClass();
+        const now = ctx.currentTime;
+
+        if (type === 'success') {
+          // 밝고 부드러운 도-미-솔 화음
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.12, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.35);
+          });
+        } else if (type === 'gentle') {
+          // 부드러운 재시도 안내음 (부정적이지 않은 낮은 부드러운 음)
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.linearRampToValueAtTime(280, now + 0.18);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (err) {
+        // 오디오 컨텍스트 제한 시 조용히 무시
+      }
+    }
+
+    // 읽기 속도 토글 (천천히 0.85 <-> 보통 1.0)
+    function toggleSpeechSpeed() {
+      if (state.speechRate < 0.95) {
+        state.speechRate = 1.0;
+        document.getElementById('speed-label').textContent = '보통 속도';
+      } else {
+        state.speechRate = 0.85;
+        document.getElementById('speed-label').textContent = '천천히 읽기';
+      }
+      speakText(state.speechRate < 0.95 ? '천천히 읽어 드릴게요.' : '보통 속도로 읽어 드릴게요.');
+    }
+
+    // 글자 크기 토글
+    function toggleFontSize() {
+      state.isLargeText = !state.isLargeText;
+      document.documentElement.style.fontSize = state.isLargeText ? '18px' : '16px';
+      document.getElementById('fontsize-label').textContent = state.isLargeText ? '글자 보통' : '글자 크게';
+    }
+
+    // =========================================================================
+    // 4. 네비게이션 및 상태 업데이트 함수
+    // =========================================================================
+    function switchTab(tabName) {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      state.activeTab = tabName;
+      updateTabStyles();
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateTabStyles() {
+      const tabs = ['how', 'why', 'story'];
+      tabs.forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        if (!el) return;
+        if (state.activeTab === t) {
+          el.className = 'tab-btn py-3 px-2 sm:px-4 rounded-2xl font-bold text-sm sm:text-base transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-2 bg-primary text-white border-blue-700 shadow-md';
+        } else {
+          el.className = 'tab-btn py-3 px-2 sm:px-4 rounded-2xl font-bold text-sm sm:text-base transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-2 bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200';
+        }
+      });
+    }
+
+    function updateHeaderProgress() {
+      const count = state.completedScenes.size;
+      const el = document.getElementById('header-progress');
+      if (el) el.textContent = `${count} / 10 완료`;
+
+      if (count === 10 && !state.celebrationShown) {
+        state.celebrationShown = true;
+        setTimeout(() => {
+          const modal = document.getElementById('celebration-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          playSound('success');
+          speakText('정말 잘했어요! 전래동화 속 열 가지 바른 인사말을 모두 완료했습니다!');
+        }, 700);
+      }
+    }
+
+    function closeCelebrationModal() {
+      const modal = document.getElementById('celebration-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function resetAllProgress() {
+      state.completedScenes.clear();
+      state.celebrationShown = false;
+      state.lastFeedback = null;
+      state.selectedChoiceIndex = null;
+      state.typedInput = '';
+      state.showHint = false;
+      closeCelebrationModal();
+      updateHeaderProgress();
+      renderContent();
+    }
+
+    // 전래동화 선택
+    function selectStory(storyId) {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      state.selectedStoryId = storyId;
+      state.selectedSceneIndex = 0;
+      resetSceneInteraction();
+      renderContent();
+    }
+
+    // 장면 선택 (1 또는 2)
+    function selectScene(sceneIdx) {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      state.selectedSceneIndex = sceneIdx;
+      resetSceneInteraction();
+      renderContent();
+    }
+
+    // 연습 모드 전환 (연결하기 <-> 입력하기)
+    function setPracticeMode(mode) {
+      state.practiceMode = mode;
+      resetSceneInteraction();
+      renderContent();
+    }
+
+    function resetSceneInteraction() {
+      state.lastFeedback = null;
+      state.selectedChoiceIndex = null;
+      state.typedInput = '';
+      state.showHint = false;
+    }
+
+    // =========================================================================
+    // 5. 정답 확인 로직 (연결하기 & 직접 입력하기)
+    // =========================================================================
+    function handleChoiceClick(choiceIdx) {
+      const story = FOLKTALES.find(s => s.id === state.selectedStoryId);
+      const scene = story.scenes[state.selectedSceneIndex];
+      const choice = scene.choices[choiceIdx];
+
+      state.selectedChoiceIndex = choiceIdx;
+      state.lastFeedback = {
+        isCorrect: choice.isCorrect,
+        message: choice.feedback,
+        showTip: choice.isCorrect
+      };
+
+      if (choice.isCorrect) {
+        state.completedScenes.add(scene.id);
+        playSound('success');
+        speakText(`정답이에요! ${choice.text}. ${choice.feedback}`);
+        updateHeaderProgress();
+      } else {
+        playSound('gentle');
+        speakText(`괜찮아요, 다시 생각해 볼까요? ${choice.feedback}`);
+      }
+
+      renderContent();
+    }
+
+    function handleTypeSubmit(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById('greeting-input');
+      if (!inputEl) return;
+
+      const rawText = inputEl.value.trim();
+      state.typedInput = rawText;
+
+      if (!rawText) {
+        state.lastFeedback = {
+          isCorrect: false,
+          message: '인사말을 먼저 칸에 적어 주세요! 어렵다면 힌트 보기 버튼을 눌러 보세요.',
+          showTip: false
+        };
+        playSound('gentle');
+        renderContent();
+        return;
+      }
+
+      const story = FOLKTALES.find(s => s.id === state.selectedStoryId);
+      const scene = story.scenes[state.selectedSceneIndex];
+
+      // 공백을 제거하고 핵심 키워드가 포함되어 있는지 관대하게 검사 (느린학습자 성취감 지원)
+      const normalized = rawText.replace(/\s+/g, '');
+      const isMatched = scene.acceptedKeywords.some(keyword =>
+        normalized.includes(keyword.replace(/\s+/g, ''))
+      );
+
+      if (isMatched) {
+        state.completedScenes.add(scene.id);
+        state.lastFeedback = {
+          isCorrect: true,
+          message: `정말 잘 적었어요! 모범 인사말: "${scene.correctAnswer}"`,
+          showTip: true
+        };
+        playSound('success');
+        speakText(`정말 잘 적었어요! ${rawText}`);
+        updateHeaderProgress();
+      } else {
+        state.lastFeedback = {
+          isCorrect: false,
+          message: '조금만 더 생각해 볼까요? 아래 "힌트 보기"를 누르거나 "연결하기"로 먼저 연습해 봐도 좋아요!',
+          showTip: false
+        };
+        playSound('gentle');
+        speakText('조금만 더 생각해 볼까요? 힌트 보기를 눌러 보세요.');
+      }
+
+      renderContent();
+    }
+
+    function toggleHint() {
+      state.showHint = !state.showHint;
+      renderContent();
+    }
+
+    function fillExampleInput() {
+      const story = FOLKTALES.find(s => s.id === state.selectedStoryId);
+      const scene = story.scenes[state.selectedSceneIndex];
+      state.typedInput = scene.correctAnswer;
+      renderContent();
+      const inputEl = document.getElementById('greeting-input');
+      if (inputEl) inputEl.focus();
+    }
+
+    function goToNextScene() {
+      const currentStoryIdx = FOLKTALES.findIndex(s => s.id === state.selectedStoryId);
+      if (state.selectedSceneIndex === 0) {
+        selectScene(1);
+      } else if (currentStoryIdx < FOLKTALES.length - 1) {
+        selectStory(FOLKTALES[currentStoryIdx + 1].id);
+      } else {
+        selectStory(FOLKTALES[0].id);
+      }
+    }
+
+    // =========================================================================
+    // 6. 화면 렌더링 함수
+    // =========================================================================
+    function renderContent() {
+      const container = document.getElementById('app-content');
+      if (!container) return;
+
+      if (state.activeTab === 'how') {
+        container.innerHTML = renderHowTab();
+      } else if (state.activeTab === 'why') {
+        container.innerHTML = renderWhyTab();
+      } else {
+        container.innerHTML = renderStoryTab();
+      }
+    }
+
+    // [탭 1] 바르게 인사하는 방법 렌더링
+    function renderHowTab() {
+      const cardsHtml = HOW_TO_GREET.map(item => `
+        <article class="rounded-3xl border-2 ${item.color} p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4 transition hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl" aria-hidden="true">${item.emoji}</span>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider opacity-75">${item.step}단계</span>
+                  <h3 class="font-display text-xl sm:text-2xl leading-snug">${item.title}</h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="speakText('${item.step}단계. ${item.title}. ${item.summary} ${item.tip}')"
+                class="shrink-0 w-11 h-11 rounded-2xl bg-white/90 hover:bg-white shadow-sm border border-black/10 flex items-center justify-center text-xl transition"
+                title="소리로 듣기"
+                aria-label="${item.title} 소리로 듣기"
+              >
+                🔊
+              </button>
+            </div>
+            <p class="text-base sm:text-lg font-medium leading-relaxed mb-3">
+              ${item.summary}
+            </p>
+          </div>
+          <div class="bg-white/80 rounded-2xl p-3.5 text-sm sm:text-base font-medium border border-black/5">
+            💡 <strong>도움말:</strong> ${item.tip}
+          </div>
+        </article>
+      `).join('');
+
+      return `
+        <section class="animate-fade-in space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-blue-100 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-sm font-bold mb-2">1단계 배우기</span>
+              <h2 class="font-display text-2xl sm:text-3xl text-slate-800 mb-2">어떻게 하면 바르게 인사할 수 있을까요?</h2>
+              <p class="text-slate-600 text-base sm:text-lg">
+                아래 4가지 약속을 기억하면 누구나 멋지게 인사할 수 있어요. 🔊 버튼을 눌러 들어 보세요!
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="speakText('어떻게 하면 바르게 인사할 수 있을까요? 첫째, 상대방의 눈을 보아요. 둘째, 밝은 표정으로 웃어요. 셋째, 알맞은 크기로 또박또박 말해요. 넷째, 공손하게 고개나 허리를 숙여요.')"
+              class="shrink-0 px-5 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-md flex items-center gap-2 transition"
+            >
+              <span>🔊</span>
+              <span>전체 듣기</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${cardsHtml}
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button
+              type="button"
+              onclick="switchTab('why')"
+              class="px-6 py-4 rounded-2xl bg-primary hover:bg-blue-700 text-white font-bold text-lg shadow-md flex items-center gap-2 transition"
+            >
+              <span>다음: 인사말이 필요한 이유 보기</span>
+              <span>➡️</span>
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    // [탭 2] 바른 인사말이 필요한 이유 렌더링
+    function renderWhyTab() {
+      const cardsHtml = WHY_GREET.map((item, idx) => `
+        <article class="bg-white rounded-3xl border-2 border-amber-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4 hover:shadow-md transition">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-3xl" aria-hidden="true">${item.emoji}</span>
+                <h3 class="font-display text-xl sm:text-2xl text-slate-800">${idx + 1}. ${item.title}</h3>
+              </div>
+              <button
+                type="button"
+                onclick="speakText('${item.title}. ${item.desc} ${item.example}')"
+                class="shrink-0 w-11 h-11 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 flex items-center justify-center text-xl transition"
+                title="소리로 듣기"
+                aria-label="${item.title} 소리로 듣기"
+              >
+                🔊
+              </button>
+            </div>
+            <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-3">
+              ${item.desc}
+            </p>
+          </div>
+          <div class="bg-amber-50/70 rounded-2xl p-3.5 text-amber-950 text-sm sm:text-base font-medium border border-amber-100">
+            ✨ ${item.example}
+          </div>
+        </article>
+      `).join('');
+
+      return `
+        <section class="animate-fade-in space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-amber-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-sm font-bold mb-2">2단계 생각하기</span>
+              <h2 class="font-display text-2xl sm:text-3xl text-slate-800 mb-2">바른 인사말은 왜 필요할까요?</h2>
+              <p class="text-slate-600 text-base sm:text-lg">
+                우리가 매일 쓰는 인사말에는 사람들과 행복하게 지내는 마법 같은 힘이 있어요!
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="speakText('바른 인사말은 왜 필요할까요? 첫째, 서로의 마음이 따뜻해져요. 둘째, 서로를 존중하는 마음이 전해져요. 셋째, 좋은 친구와 이웃이 생겨요. 넷째, 고마움과 미안함을 잘 전할 수 있어요.')"
+              class="shrink-0 px-5 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-base shadow-md flex items-center gap-2 transition"
+            >
+              <span>🔊</span>
+              <span>전체 듣기</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${cardsHtml}
+          </div>
+
+          <div class="flex flex-wrap justify-between gap-3 pt-2">
+            <button
+              type="button"
+              onclick="switchTab('how')"
+              class="px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base transition"
+            >
+              ⬅️ 이전: 인사하는 방법
+            </button>
+            <button
+              type="button"
+              onclick="switchTab('story')"
+              class="px-6 py-4 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold text-lg shadow-md flex items-center gap-2 transition"
+            >
+              <span>다음: 전래동화로 인사 연습하기</span>
+              <span>➡️</span>
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    // [탭 3] 전래동화 장면별 인사말 연결하기 / 입력하기 렌더링
+    function renderStoryTab() {
+      const currentStory = FOLKTALES.find(s => s.id === state.selectedStoryId);
+      const currentScene = currentStory.scenes[state.selectedSceneIndex];
+      const isSceneDone = state.completedScenes.has(currentScene.id);
+
+      // 상단 5편 동화 선택 버튼
+      const storyButtonsHtml = FOLKTALES.map(story => {
+        const doneCount = story.scenes.filter(sc => state.completedScenes.has(sc.id)).length;
+        const isSelected = story.id === state.selectedStoryId;
+        return `
+          <button
+            type="button"
+            onclick="selectStory('${story.id}')"
+            class="p-3 rounded-2xl border-2 text-left transition flex flex-col justify-between gap-1.5 ${
+              isSelected
+                ? 'bg-blue-600 text-white border-blue-700 shadow-md scale-[1.02]'
+                : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200'
+            }"
+          >
+            <div class="flex items-center justify-between w-full">
+              <span class="text-2xl" aria-hidden="true">${story.emoji}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full ${
+                doneCount === 2
+                  ? 'bg-green-500 text-white'
+                  : isSelected
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-slate-100 text-slate-600'
+              }">
+                ${doneCount}/2 ${doneCount === 2 ? '완료' : ''}
+              </span>
+            </div>
+            <div class="font-display text-base sm:text-lg leading-tight">${story.title}</div>
+          </button>
+        `;
+      }).join('');
+
+      // 장면 1 / 장면 2 선택 탭
+      const sceneTabsHtml = currentStory.scenes.map((sc, idx) => {
+        const done = state.completedScenes.has(sc.id);
+        const active = idx === state.selectedSceneIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectScene(${idx})"
+            class="flex-1 py-3 px-4 rounded-2xl border-2 font-bold text-base transition flex items-center justify-center gap-2 ${
+              active
+                ? 'bg-amber-500 text-white border-amber-600 shadow-sm'
+                : 'bg-white hover:bg-amber-50 text-slate-700 border-slate-200'
+            }"
+          >
+            <span>장면 ${sc.sceneNumber}: ${sc.situationTag}</span>
+            ${done ? '<span class="text-lg">✅</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      // 활동 영역 (연결하기 모드 vs 직접 입력하기 모드)
+      let activityHtml = '';
+      if (state.practiceMode === 'connect') {
+        const choicesHtml = currentScene.choices.map((choice, idx) => {
+          let btnClass = 'bg-white hover:bg-blue-50 border-slate-300 text-slate-800';
+          let icon = '⬜';
+          if (state.selectedChoiceIndex === idx) {
+            if (choice.isCorrect) {
+              btnClass = 'bg-green-50 border-green-500 text-green-900 ring-2 ring-green-200';
+              icon = '✅';
+            } else {
+              btnClass = 'bg-amber-50 border-amber-400 text-amber-950';
+              icon = '🤔';
+            }
+          }
+          return `
+            <div class="flex items-stretch gap-2">
+              <button
+                type="button"
+                onclick="handleChoiceClick(${idx})"
+                class="flex-1 p-4 sm:p-5 rounded-2xl border-2 text-left font-bold text-base sm:text-xl transition flex items-center gap-3 ${btnClass}"
+              >
+                <span class="text-2xl shrink-0" aria-hidden="true">${icon}</span>
+                <span>"${choice.text}"</span>
+              </button>
+              <button
+                type="button"
+                onclick="speakText('${choice.text.replace(/'/g, "\\'")}')"
+                class="w-14 rounded-2xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-200 flex items-center justify-center text-xl shrink-0 transition"
+                title="보기 소리 듣기"
+                aria-label="보기 소리 듣기"
+              >
+                🔊
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        activityHtml = `
+          <div class="space-y-3">
+            <p class="text-slate-600 font-bold text-base flex items-center gap-2">
+              <span>👉</span>
+              <span>알맞은 인사말 카드를 골라 눌러 보세요!</span>
+            </p>
+            <div class="space-y-3">
+              ${choicesHtml}
+            </div>
+          </div>
+        `;
+      } else {
+        // 직접 입력하기 모드
+        activityHtml = `
+          <form onsubmit="handleTypeSubmit(event)" class="space-y-4">
+            <p class="text-slate-600 font-bold text-base flex items-center gap-2">
+              <span>✏️</span>
+              <span>장면에 어울리는 바른 인사말을 직접 적어 보세요!</span>
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input
+                id="greeting-input"
+                type="text"
+                value="${state.typedInput.replace(/"/g, '&quot;')}"
+                oninput="state.typedInput = this.value"
+                placeholder="여기에 인사말을 적어 보세요..."
+                class="flex-1 px-5 py-4 rounded-2xl border-2 border-blue-300 focus:border-blue-600 text-lg sm:text-xl font-bold bg-white shadow-inner"
+                autocomplete="off"
+              />
+              <button
+                type="submit"
+                class="px-7 py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg shadow-md transition shrink-0"
+              >
+                확인하기 ✔️
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="toggleHint()"
+                class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm transition"
+              >
+                💡 ${state.showHint ? '힌트 숨기기' : '힌트 보기'}
+              </button>
+              <button
+                type="button"
+                onclick="fillExampleInput()"
+                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition"
+              >
+                📝 모범 인사말 채워보기
+              </button>
+            </div>
+
+            ${state.showHint ? `
+              <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 font-medium text-base animate-fade-in">
+                ${currentScene.hint}
+              </div>
+            ` : ''}
+          </form>
+        `;
+      }
+
+      // 피드백 박스 렌더링
+      let feedbackHtml = '';
+      if (state.lastFeedback) {
+        const fb = state.lastFeedback;
+        feedbackHtml = `
+          <div class="mt-6 p-5 rounded-3xl border-2 animate-pop ${
+            fb.isCorrect
+              ? 'bg-green-50 border-green-400 text-green-950'
+              : 'bg-amber-50 border-amber-300 text-amber-950'
+          }">
+            <div class="flex items-start gap-3">
+              <span class="text-3xl shrink-0" aria-hidden="true">${fb.isCorrect ? '🎉' : '💪'}</span>
+              <div class="space-y-2 flex-1">
+                <p class="font-bold text-lg sm:text-xl">
+                  ${fb.isCorrect ? '정말 잘했어요!' : '괜찮아요, 다시 해 볼까요?'}
+                </p>
+                <p class="text-base sm:text-lg font-medium">${fb.message}</p>
+                ${fb.showTip ? `
+                  <div class="mt-3 p-3.5 rounded-2xl bg-white/80 border border-green-200 text-slate-800 text-sm sm:text-base">
+                    <strong>🌟 일상생활 실천 약속:</strong> ${currentScene.dailyLifeTip}
+                  </div>
+                  <div class="pt-2">
+                    <button
+                      type="button"
+                      onclick="goToNextScene()"
+                      class="px-6 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold text-base shadow-md transition inline-flex items-center gap-2"
+                    >
+                      <span>다음 장면으로 이동하기</span>
+                      <span>➡️</span>
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <section class="animate-fade-in space-y-6">
+          <!-- 5편 전래동화 선택 바 -->
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl text-slate-800 mb-3 flex items-center gap-2">
+              <span>📚</span>
+              <span>전래동화를 골라 보세요 (5편)</span>
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3">
+              ${storyButtonsHtml}
+            </div>
+          </div>
+
+          <!-- 선택된 동화의 장면 카드 -->
+          <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
+            <!-- 동화 헤더 -->
+            <div class="p-5 sm:p-6 border-b-2 ${currentStory.themeColor}">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <span class="text-4xl" aria-hidden="true">${currentStory.emoji}</span>
+                  <div>
+                    <h3 class="font-display text-2xl sm:text-3xl">${currentStory.title}</h3>
+                    <p class="text-sm sm:text-base opacity-85 font-medium">${currentStory.shortDesc}</p>
+                  </div>
+                </div>
+                ${isSceneDone ? '<span class="px-4 py-1.5 rounded-full bg-green-600 text-white font-bold text-sm shadow-sm">⭐ 이 장면 완료!</span>' : ''}
+              </div>
+
+              <!-- 장면 1 / 장면 2 전환 탭 -->
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                ${sceneTabsHtml}
+              </div>
+            </div>
+
+            <!-- 장면 본문 -->
+            <div class="p-5 sm:p-8 space-y-6">
+              <!-- 상황 그림(이모지 일러스트) 및 이야기 박스 -->
+              <div class="bg-hanji rounded-3xl p-5 sm:p-6 border-2 border-amber-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <span class="px-3.5 py-1 rounded-full ${currentStory.badgeColor} font-bold text-sm">
+                    장면 ${currentScene.sceneNumber} · ${currentScene.situationTag}
+                  </span>
+                  <button
+                    type="button"
+                    onclick="speakText('${currentScene.storyText.replace(/'/g, "\\'")} ${currentScene.question.replace(/'/g, "\\'")}')"
+                    class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm flex items-center gap-1.5 shadow-sm transition"
+                  >
+                    <span>🔊</span>
+                    <span>이야기 듣기</span>
+                  </button>
+                </div>
+
+                <!-- 직관적인 장면 시각 표시 -->
+                <div class="py-5 mb-4 rounded-2xl bg-white border border-amber-100 text-center text-5xl sm:text-6xl tracking-widest select-none" aria-hidden="true">
+                  ${currentScene.illustration}
+                </div>
+
+                <p class="text-slate-800 text-lg sm:text-xl font-medium leading-relaxed mb-3">
+                  ${currentScene.storyText}
+                </p>
+                <p class="text-blue-800 font-bold text-lg sm:text-xl bg-blue-50 px-4 py-3 rounded-2xl border border-blue-100">
+                  ❓ ${currentScene.question}
+                </p>
+              </div>
+
+              <!-- 학습 방식 선택 (연결하기 vs 직접 입력하기) -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-100">
+                <span class="font-bold text-slate-700 text-base">학습 방법 고르기:</span>
+                <div class="inline-flex rounded-2xl bg-slate-100 p-1.5 gap-1">
+                  <button
+                    type="button"
+                    onclick="setPracticeMode('connect')"
+                    class="px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition ${
+                      state.practiceMode === 'connect'
+                        ? 'bg-white text-blue-700 shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }"
+                  >
+                    🔗 골라서 연결하기 (쉬움)
+                  </button>
+                  <button
+                    type="button"
+                    onclick="setPracticeMode('type')"
+                    class="px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition ${
+                      state.practiceMode === 'type'
+                        ? 'bg-white text-blue-700 shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }"
+                  >
+                    ⌨️ 직접 입력하기 (도전)
+                  </button>
+                </div>
+              </div>
+
+              <!-- 문제 풀이 영역 -->
+              <div>
+                ${activityHtml}
+                ${feedbackHtml}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 7. 앱 초기화
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateTabStyles();
+      updateHeaderProgress();
+      renderContent();
+    });
+  </script>
+</body>
+</html>
